@@ -764,6 +764,7 @@ Note that this is different from the LAKE reverse message flow defined in {{Appe
 
 For clarity, the regular flow with U as Initiator, as described in {{protocol-overview}} and {{U-V}}, is presented first.
 Note that Voucher_Info and Voucher are carried in LAKE message_3 and message_4, respectively.
+{{fig-u-initiator}} and {{fig-u-responder}} show the usual case, where U requires a Voucher and therefore sends Voucher_Info as a critical EAD item, see {{voucher_info}}.
 
 ~~~~~~~~~~~ aasvg
 +-----+-----+                   +-----------+
