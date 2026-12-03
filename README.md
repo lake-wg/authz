@@ -1,6 +1,6 @@
-# Lightweight Authorization using Ephemeral Diffie-Hellman Over COSE
+# Authorization over Lightweight Authenticated Key Exchange
 
-This is the working area for the IETF [LAKE Working Group](https://datatracker.ietf.org/wg/lake/documents/) Internet-Draft, "Lightweight Authorization using Ephemeral Diffie-Hellman Over COSE".
+This is the working area for the IETF [LAKE Working Group](https://datatracker.ietf.org/wg/lake/documents/) Internet-Draft, "Authorization over Lightweight Authenticated Key Exchange".
 
 * [Editor's Copy](https://lake-wg.github.io/authz/#go.draft-ietf-lake-authz.html)
 * [Datatracker Page](https://datatracker.ietf.org/doc/draft-ietf-lake-authz)
