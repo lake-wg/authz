@@ -125,9 +125,9 @@ Table of Contents
    significant, which motivates the specification of lightweight
    protocols that are optimizing, in particular, message overhead (see
    [I-D.ietf-lake-reqs]).  This document describes Authorization over
-   Lightweight Authenticated Key Exchange (Authorization over LAKE), a
-   procedure for augmenting the Lightweight Authenticated Key Exchange
-   (LAKE) protocol [RFC9528] with third party-assisted authorization.
+   Lightweight Authenticated Key Exchange (LAKE), a procedure for
+   augmenting the LAKE protocol [RFC9528] with third party-assisted
+   authorization.
 
    Authorization over LAKE involves a device, a domain authenticator,
    and an enrollment server.  The device and domain authenticator
@@ -147,10 +147,10 @@ Table of Contents
    authenticator may represent the service provider or some other party
    controlling access to the network in which the device is enrolling.
 
-   The procedure assumes that authentication between device and
-   authenticator is performed with LAKE [RFC9528] and defines the
-   integration of a lightweight authorization procedure using the
-   External Authorization Data (EAD) fields defined in LAKE.
+   Authorization over LAKE assumes that authentication between device
+   and authenticator is performed with LAKE [RFC9528] and integrates the
+   authorization procedure using the External Authorization Data (EAD)
+   fields defined in LAKE.
 
    Authorization over LAKE enables a low message count by performing
    authorization in parallel with authentication during an enrollment
@@ -178,8 +178,8 @@ Table of Contents
    Authenticated Key Exchange, to denote the protocol specified as EDHOC
    in [RFC9528].  LAKE is also used in place of EDHOC in descriptive
    terms such as LAKE message_1 or LAKE EAD item.  Identifiers defined
-   literally in [RFC9528] or in IANA registries (e.g., EDHOC_Exporter,
-   the EDHOC registries, media types, and URIs) are unchanged.
+   literally in [RFC9528] or in IANA registries (e.g., EDHOC_Expand, the
+   EDHOC registries, media types, and URIs) are unchanged.
 
 2.  Protocol Outline
 
@@ -947,7 +947,7 @@ U                              V                                       W
   |     TBD3 | error_content  | Access denied                          |
   +----------+----------------+----------------------------------------+
 
-   Figure 4: LAKE error code and error information for ‘Access denied’.
+   Figure 4: LAKE error code and error information for 'Access denied'.
 
    Error code TBD3 is used to indicate to the receiver that access
    control has been applied and the sender has aborted the LAKE session.
@@ -977,7 +977,7 @@ U                              V                                       W
   |           1 | bstr          | REJECT_INFO from trusted third party |
   +-------------+---------------+--------------------------------------+
 
-        Figure 5: REJECT_TYPE and REJECT_INFO for ‘Access denied’.
+        Figure 5: REJECT_TYPE and REJECT_INFO for 'Access denied'.
 
 4.6.2.  Error handling in W, V, and U
 
@@ -1367,7 +1367,7 @@ U                              V                                       W
    standardization in COSE [I-D.ietf-jose-pqc-kem].
 
    LAKE provides identity protection of the Initiator, here the device.
-   In this protocol, the device U shares its identity with an
+   In Authorization over LAKE, the device U shares its identity with an
    authenticated V, albeit before knowing (via the Voucher received from
    W) whether U is authorized to interact with V.
 
@@ -2012,7 +2012,7 @@ A.2.2.  V_INFO in EAD_1
                 ( ... reverse flow continues normally ... )
 
        Figure 9: Advertising Authorization over LAKE using V_INFO in
-        EAD_1, employing the LAKE reverse flow with U as responder.
+           EAD_1, employing the reverse flow with U as Responder.
 
    Note that V will only reply if it supports this protocol.  V_INFO can
    be structured to contain only an optional domain identifier:
