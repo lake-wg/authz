@@ -5,27 +5,27 @@
 LAKE Working Group                                           G. Selander
 Internet-Draft                                         J. Preuß Mattsson
 Intended status: Standards Track                             Ericsson AB
-Expires: 23 May 2027                                          M. Vučinić
+Expires: 12 June 2027                                         M. Vučinić
                                                           G. Fedrecheski
                                                                    INRIA
                                                            M. Richardson
                                                 Sandelman Software Works
-                                                        19 November 2026
+                                                         9 December 2026
 
 
-Lightweight Authorization using Ephemeral Diffie-Hellman Over COSE (ELA)
+       Authorization over Lightweight Authenticated Key Exchange
                       draft-ietf-lake-authz-latest
 
 Abstract
 
-   Ephemeral Diffie-Hellman Over COSE (EDHOC) is a lightweight
-   authenticated key exchange protocol intended for use in constrained
-   scenarios.  This document specifies lightweight authorization using
-   EDHOC (ELA).  The procedure allows authorizing enrollment of new
-   devices using the External Authorization Data (EAD) extension point
-   defined in EDHOC.  ELA is applicable to zero-touch onboarding of new
-   devices to a constrained network leveraging trust anchors installed
-   at manufacture time.
+   The Lightweight Authenticated Key Exchange (LAKE) protocol is
+   intended for use in constrained scenarios.  This document specifies
+   Authorization over LAKE, a lightweight authorization procedure using
+   LAKE.  The procedure allows authorizing enrollment of new devices
+   using the External Authorization Data (EAD) extension point defined
+   in LAKE.  Authorization over LAKE is applicable to zero-touch
+   onboarding of new devices to a constrained network leveraging trust
+   anchors installed at manufacture time.
 
 About This Document
 
@@ -60,7 +60,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 23 May 2027.
+   This Internet-Draft will expire on 12 June 2027.
 
 Copyright Notice
 
@@ -87,7 +87,7 @@ Table of Contents
      3.3.  Enrollment Server (W)
    4.  The Protocol
      4.1.  Overview
-     4.2.  Reuse of EDHOC
+     4.2.  Reuse of LAKE
      4.3.  Device <-> Enrollment Server (U <-> W)
      4.4.  Device <-> Authenticator (U <-> V)
      4.5.  Authenticator <-> Enrollment Server (V <-> W)
@@ -103,15 +103,15 @@ Table of Contents
      7.1.  EDHOC External Authorization Data Registry
      7.2.  EDHOC Error Codes Registry
      7.3.  The Well-Known URI Registry
-     7.4.  ELA Voucher Response Parameters Registry
+     7.4.  Voucher Response Parameters Registry
      7.5.  Media Types Registry
      7.6.  CoAP Content-Formats Registry
    8.  References
      8.1.  Normative References
      8.2.  Informative References
    Appendix A.  Optimization Strategies
-     A.1.  Using EDHOC Application Profiles
-     A.2.  V advertises support for ELA
+     A.1.  Using LAKE Application Profiles
+     A.2.  V advertises support for Authorization over LAKE
    Appendix B.  Examples of protocol execution
      B.1.  Minimal
      B.2.  Wrong gateway
@@ -124,22 +124,22 @@ Table of Contents
    overhead and processing contributed by security protocols may be
    significant, which motivates the specification of lightweight
    protocols that are optimizing, in particular, message overhead (see
-   [I-D.ietf-lake-reqs]).  This document describes lightweight
-   authorization using EDHOC (ELA), a procedure for augmenting the
-   lightweight authenticated Diffie-Hellman key exchange EDHOC [RFC9528]
-   with third party-assisted authorization.
+   [I-D.ietf-lake-reqs]).  This document describes Authorization over
+   Lightweight Authenticated Key Exchange (Authorization over LAKE), a
+   procedure for augmenting the Lightweight Authenticated Key Exchange
+   (LAKE) protocol [RFC9528] with third party-assisted authorization.
 
-   ELA involves a device, a domain authenticator, and an enrollment
-   server.  The device and domain authenticator perform mutual
-   authentication and authorization, assisted by the enrollment server
-   that provides relevant authorization information to the device (a
-   "voucher") and to the authenticator.  The high-level model is similar
-   to BRSKI [RFC8995].
+   Authorization over LAKE involves a device, a domain authenticator,
+   and an enrollment server.  The device and domain authenticator
+   perform mutual authentication and authorization, assisted by the
+   enrollment server that provides relevant authorization information to
+   the device (a "voucher") and to the authenticator.  The high-level
+   model is similar to BRSKI [RFC8995].
 
    In this document, the target interaction for which authorization is
    needed is "enrollment", for example joining a network for the first
-   time (e.g., [RFC9031]), but ELA can be applied to authorize other
-   target interactions.
+   time (e.g., [RFC9031]), but the procedure can be applied to authorize
+   other target interactions.
 
    The enrollment server may represent the manufacturer of the device,
    or some other party with information about the device from which a
@@ -147,16 +147,16 @@ Table of Contents
    authenticator may represent the service provider or some other party
    controlling access to the network in which the device is enrolling.
 
-   ELA assumes that authentication between device and authenticator is
-   performed with EDHOC [RFC9528] and defines the integration of a
-   lightweight authorization procedure using the External Authorization
-   Data (EAD) fields defined in EDHOC.
+   The procedure assumes that authentication between device and
+   authenticator is performed with LAKE [RFC9528] and defines the
+   integration of a lightweight authorization procedure using the
+   External Authorization Data (EAD) fields defined in LAKE.
 
-   ELA enables a low message count by performing authorization in
-   parallel with authentication during an enrollment process, instead of
-   in sequence, which is common for network access.  It further reuses
-   protocol elements from EDHOC, leading to reduced message sizes on
-   constrained links.
+   Authorization over LAKE enables a low message count by performing
+   authorization in parallel with authentication during an enrollment
+   process, instead of in sequence, which is common for network access.
+   It further reuses protocol elements from LAKE, leading to reduced
+   message sizes on constrained links.
 
    This protocol is applicable to a wide variety of settings, and can be
    mapped to different authorization architectures.
@@ -171,20 +171,28 @@ Table of Contents
 
    Readers are expected to have an understanding of Concise Binary
    Object Representation (CBOR) [RFC8949], Concise Data Definition
-   Language (CDDL) [RFC8610], and EDHOC [RFC9528].  Appendix C.1 of
+   Language (CDDL) [RFC8610], and LAKE [RFC9528].  Appendix C.1 of
    [RFC9528] contains some basic info about CBOR.
+
+   This document uses the acronym LAKE, expanded to Lightweight
+   Authenticated Key Exchange, to denote the protocol specified as EDHOC
+   in [RFC9528].  LAKE is also used in place of EDHOC in descriptive
+   terms such as LAKE message_1 or LAKE EAD item.  Identifiers defined
+   literally in [RFC9528] or in IANA registries (e.g., EDHOC_Exporter,
+   the EDHOC registries, media types, and URIs) are unchanged.
 
 2.  Protocol Outline
 
-   The goal of ELA is to enable a (potentially constrained) device (U)
-   to enroll into a domain over a constrained link.  The device
-   authenticates and enforces authorization of the (non-constrained)
-   domain authenticator (V) with the help of a voucher conveying
-   authorization information.  The voucher has a similar role as in
-   [RFC8366] but should be considerably more compact.  The domain
+   The goal of the procedure is to enable a (potentially constrained)
+   device (U) to enroll into a domain over a constrained link.  The
+   device authenticates and enforces authorization of the (non-
+   constrained) domain authenticator (V) with the help of a voucher
+   conveying authorization information.  The voucher has a similar role
+   as in [RFC8366] but should be considerably more compact.  The domain
    authenticator, in turn, authenticates the device and authorizes its
-   enrollment into the domain.  ELA also enables scenarios where only V
-   needs to authorize U, by allowing the voucher to be optional.
+   enrollment into the domain.  The procedure also enables scenarios
+   where only V needs to authorize U, by allowing the voucher to be
+   optional.
 
    The procedure is assisted by a (non-constrained) enrollment server
    (W) located in a non-constrained network behind the domain
@@ -193,7 +201,7 @@ Table of Contents
    part of the protocol.
 
    The objective of this document is to specify such a protocol that is
-   lightweight over the constrained link, by reusing elements of EDHOC
+   lightweight over the constrained link, by reusing elements of LAKE
    [RFC9528] and by shifting message overhead to the non-constrained
    side of the network.  See illustration in Figure 1.
 
@@ -213,17 +221,17 @@ Table of Contents
    +----------+    |       +---------------+           +---------------+
                  Voucher
 
-       Figure 1: Overview of the message flow.  EDHOC is used on the
+        Figure 1: Overview of the message flow.  LAKE is used on the
       constrained link between U and V.  Voucher_Info and Voucher are
-         sent in EDHOC External Authorization Data (EAD).  The link
-                    between V and W is not constrained.
+     sent in LAKE External Authorization Data (EAD).  The link between
+                        V and W is not constrained.
 
 3.  Assumptions
 
-   ELA supports both the case where U is the EDHOC Initiator and the
-   case where U is the EDHOC Responder.  For clarity, this document
-   presents the protocol with U as the Initiator, except in Section 4.7,
-   which presents the case where U is the Responder.
+   The procedure supports both the case where U is the LAKE Initiator
+   and the case where U is the LAKE Responder.  For clarity, this
+   document presents the protocol with U as the Initiator, except in
+   Section 4.7, which presents the case where U is the Responder.
 
    The protocol is based on the following pre-existing relations between
    the device (U), the domain authenticator (V), and the enrollment
@@ -245,7 +253,7 @@ Table of Contents
    but U may be limited to constrained networks.  Implementations
    wishing to leverage the zero-touch capabilities of this protocol are
    expected to support transmission of credentials from V to U by value
-   during the EDHOC exchange, which will impact the message size
+   during the LAKE exchange, which will impact the message size
    depending on the type of credential used.
 
            Explicit relation (e.g., from device manufacturer)
@@ -267,21 +275,21 @@ Table of Contents
 
 3.1.  Device (U)
 
-   To authenticate to V, the device (U) runs EDHOC in the role of
+   To authenticate to V, the device (U) runs LAKE in the role of
    Initiator with authentication credential CRED_U, for example, an
    X.509 certificate [RFC5280], a C509 certificate
    [I-D.ietf-cose-cbor-encoded-cert], or a CBOR Web Token (CWT,
    [RFC8392]).  CRED_U may, for example, be carried by value in
-   ID_CRED_I of EDHOC message_3, or be provisioned to V over a non-
+   ID_CRED_I of LAKE message_3, or be provisioned to V over a non-
    constrained network thus leveraging a compact credential identifier
    in ID_CRED_I (see Figure 3).
 
    U also needs to identify itself to W, for which it reuses ID_CRED_U
    (see Section 4.2).  Note that while ID_CRED_U is typically treated as
-   a field that only needs to be understood between two EDHOC peers
-   (here U and V), in this case ID_CRED_U also MUST be formatted in a
-   way that it is unambiguous to W.  W will use ID_CRED_U to determine
-   if the device with this identifier is authorized to enroll with V.
+   a field that only needs to be understood between two LAKE peers (here
+   U and V), in this case ID_CRED_U also MUST be formatted in a way that
+   it is unambiguous to W.  W will use ID_CRED_U to determine if the
+   device with this identifier is authorized to enroll with V.
 
    U is also provisioned with information about W:
 
@@ -294,11 +302,11 @@ Table of Contents
 
 3.2.  Domain Authenticator (V)
 
-   To authenticate to U, the domain authenticator (V) runs EDHOC in the
+   To authenticate to U, the domain authenticator (V) runs LAKE in the
    role of Responder with an authentication credential CRED_V containing
    a public key of V, see Section 4.4.2.1.  This proves to U the
    possession of the private key corresponding to the public key of
-   CRED_V.  CRED_V typically needs to be transported to U in an EDHOC
+   CRED_V.  CRED_V typically needs to be transported to U in a LAKE
    message (using ID_CRED_R = CRED_V, see Section 3.5.2 of [RFC9528])
    since there is no previous relation between U and V.
 
@@ -312,19 +320,19 @@ Table of Contents
 
    Note that the type of credential used by V will depend on what is
    supported by U and W.  U can signal its supported credential types by
-   advertising EDHOC Application Profiles [I-D.ietf-lake-app-profiles],
+   advertising LAKE Application Profiles [I-D.ietf-lake-app-profiles],
    specifically by using the "cred_types" element.
 
    Regarding the secure channel between V and W, the choice of protocols
-   may affect which type of credential and EDHOC methods should be used
+   may affect which type of credential and LAKE methods should be used
    by V.  For example, in case V and W select (D)TLS [RFC9846] [RFC9147]
    for the secure channel and PoP, then CRED_V is an X.509 certificate
-   and the EDHOC method used by V is signature-based.  Some of the
+   and the LAKE method used by V is signature-based.  Some of the
    possible combinations of protocols to secure the connection between V
    and W are listed in Table 1 below.
 
     +=================+===============+================+==============+
-    | Secure channel  | Proof of      | Type of CRED_V | EDHOC method |
+    | Secure channel  | Proof of      | Type of CRED_V | LAKE method  |
     | between V and W | Possession    |                | used by V    |
     |                 | from V to W   |                |              |
     +=================+===============+================+==============+
@@ -332,22 +340,22 @@ Table of Contents
     | mutual          | (D)TLS.       | types that are | authenticate |
     | authentication, |               | supported by   | using a      |
     | where V is the  |               | both (D)TLS    | signature.   |
-    | client and W is |               | and EDHOC,     |              |
+    | client and W is |               | and LAKE,      |              |
     | the server.     |               | e.g., X.509    |              |
     |                 |               | certificates.  |              |
     +-----------------+---------------+----------------+--------------+
-    | (D)TLS 1.3,     | Run an EDHOC  | Any type       | Any method   |
+    | (D)TLS 1.3,     | Run a LAKE    | Any type       | Any method   |
     | where V is the  | session on    | supported by   | may be used. |
-    | client and W is | top of the    | EDHOC, e.g.,   |              |
+    | client and W is | top of the    | LAKE, e.g.,    |              |
     | the server.     | TLS-protected | X.509          |              |
     |                 | channel.      | certificates,  |              |
     |                 |               | C509           |              |
     |                 |               | certificates,  |              |
     |                 |               | CWT, or CCS.   |              |
     +-----------------+---------------+----------------+--------------+
-    | EDHOC and       | Already       | Any type       | Any method   |
+    | LAKE and        | Already       | Any type       | Any method   |
     | OSCORE, where V | provided by   | supported by   | may be used. |
-    | is the          | EDHOC during  | EDHOC.         |              |
+    | is the          | LAKE during   | LAKE.          |              |
     | Initiator and W | the setup of  |                |              |
     | is the          | the secure    |                |              |
     | Responder.      | channel.      |                |              |
@@ -372,8 +380,8 @@ Table of Contents
 
    Authentication credentials and communication security with V is
    described in Section 3.2.  To calculate the voucher, W needs access
-   to the hash of EDHOC message_1 and message_2 (H_12), ID_CRED_U, and
-   CRED_V as used in the EDHOC session between U and V, see
+   to the hash of LAKE message_1 and message_2 (H_12), ID_CRED_U, and
+   CRED_V as used in the LAKE session between U and V, see
    Section 4.3.2.
 
    *  W MUST verify that CRED_V is bound to the secure connection
@@ -396,10 +404,10 @@ Table of Contents
 
 4.1.  Overview
 
-   The ELA protocol consists of three security sessions going on in
+   The protocol consists of three security sessions going on in
    parallel:
 
-   1.  The EDHOC session between device (U) and (domain) authenticator
+   1.  The LAKE session between device (U) and (domain) authenticator
        (V)
 
    2.  Voucher Request/Response between authenticator (V) and enrollment
@@ -410,7 +418,7 @@ Table of Contents
        the authenticator (V).
 
    Figure 3 provides an overview of the message flow detailed in this
-   section.  An outline of EDHOC is given in Section 2 of [RFC9528].
+   section.  An outline of LAKE is given in Section 2 of [RFC9528].
 
 U                              V                                       W
 |                              |                                       |
@@ -421,7 +429,7 @@ U                              V                                       W
 |                              |                                       |
 |                              |   Proof of possession w.r.t. CRED_V   |
 |                              +<---  ---  ---  ---  ---  ---  ---  -->|
-|                              |            (e.g., EDHOC)              |
+|                              |            (e.g., LAKE)               |
 |                              |                                       |
 |                              |                                       |
 |                              |                                       |
@@ -431,14 +439,14 @@ U                              V                                       W
 
 |                              |                                       |
 |                              |                                       |
-|         EDHOC message_1      |                                       |
+|          LAKE message_1      |                                       |
 +----------------------------->|                                       |
 |                              |                                       |
-|         EDHOC message_2      |                                       |
+|          LAKE message_2      |                                       |
 |<-----------------------------+                                       |
 |                              |                                       |
 |                              |                                       |
-|         EDHOC message_3      |                                       |
+|          LAKE message_3      |                                       |
 +----------------------------->|                                       |
 |    (EAD_3 = LOC_W, EK_CT)    |                                       |
 |                              |                                       |
@@ -451,32 +459,32 @@ U                              V                                       W
 |                              |<--------------------------------------+
 |                              |         (?Voucher, ?CRED_U)           |
 |                              |                                       |
-|         EDHOC message_4      |                                       |
+|          LAKE message_4      |                                       |
 |<-----------------------------+                                       |
 |        (?EAD_4 = Voucher)    |                                       |
 |                              |                                       |
 
-  Figure 3: Overview of ELA: W-assisted authorization of U and V to
-   each other: EDHOC between U and V, and Voucher Request/Response
-    between V and W.  Before the protocol, V and W are assumed to
-       have established a secure channel and performed proof of
-    possession of relevant keys.  Credential lookup of CRED_U may
-               involve W or other credential database.
+      Figure 3: Overview of Authorization over LAKE: W-assisted
+  authorization of U and V to each other: LAKE between U and V, and
+   Voucher Request/ Response between V and W.  Before the protocol,
+     V and W are assumed to have established a secure channel and
+     performed proof of possession of relevant keys.  Credential
+     lookup of CRED_U may involve W or other credential database.
 
-4.2.  Reuse of EDHOC
+4.2.  Reuse of LAKE
 
-   The ELA protocol illustrated in Figure 3 reuses several components of
-   EDHOC:
+   The protocol illustrated in Figure 3 reuses several components of
+   LAKE:
 
-   *  SUITES_I includes the cipher suite for EDHOC selected by U, and
+   *  SUITES_I includes the cipher suite for LAKE selected by U, and
       also defines the algorithms used between U and W (see Section 3.6
       of [RFC9528]):
 
-      -  EDHOC AEAD algorithm: used to generate the voucher
+      -  LAKE AEAD algorithm: used to generate the voucher
 
-      -  EDHOC hash algorithm: used for key derivation
+      -  LAKE hash algorithm: used for key derivation
 
-      -  EDHOC key exchange algorithm: used to calculate the shared
+      -  LAKE key exchange algorithm: used to calculate the shared
          secret between U and W
 
    *  EAD_3, EAD_4 are the External Authorization Data message fields of
@@ -494,7 +502,7 @@ U                              V                                       W
       Section 4.4.2.1.
 
    The protocol also reuses the EDHOC_Extract and EDHOC_Expand key
-   derivation from EDHOC (see Section 4 of [RFC9528]).
+   derivation from LAKE (see Section 4 of [RFC9528]).
 
    The intermediate pseudo-random key PRK is derived using
    EDHOC_Extract():
@@ -503,7 +511,7 @@ U                              V                                       W
 
       -  where salt = 0x (the zero-length byte string)
 
-      -  Computation of IKM depends on the EDHOC key exchange algorithm
+      -  Computation of IKM depends on the LAKE key exchange algorithm
          of the selected cipher suite SS.
 
          o  If the algorithm is based on Diffie-Hellman, IKM is computed
@@ -519,7 +527,7 @@ U                              V                                       W
             [I-D.ietf-jose-pqc-kem].
 
    The output keying material OKM is derived from PRK using
-   EDHOC_Expand(), which is defined in terms of the EDHOC hash algorithm
+   EDHOC_Expand(), which is defined in terms of the LAKE hash algorithm
    of the selected cipher suite SS, see Section 4.1.2 of [RFC9528]:
 
    *  OKM = EDHOC_Expand(PRK, info, length)
@@ -532,14 +540,15 @@ U                              V                                       W
       length : uint,
    )
 
-   Finally, since the ELA authorization flow happens in EDHOC message_3
-   and message_4, ELA is also compatible with EDHOC application
+   Finally, since the authorization flow happens in LAKE message_3 and
+   message_4, the protocol is also compatible with LAKE application
    profiles, as defined in [I-D.ietf-lake-app-profiles] where
    advertisement of supported profiles happens in message_1 and
    message_2.  This can be used, for example, to enable U or V to learn
-   about each other's capability for executing the ELA protocol, see
-   Appendix A.1.  Specifically, support for ELA can be advertised by
-   indicating support for EAD items defined in this document.
+   about each other's capability for executing this protocol, see
+   Appendix A.1.  Specifically, support for this protocol can be
+   advertised by indicating support for EAD items defined in this
+   document.
 
 4.3.  Device <-> Enrollment Server (U <-> W)
 
@@ -568,7 +577,7 @@ U                              V                                       W
       Section 5.1 of [I-D.ietf-core-href].
 
    *  EK_CT is a field containing either an ephemeral Diffie-Hellman key
-      or a KEM ciphertext, depending on the EDHOC key exchange algorithm
+      or a KEM ciphertext, depending on the LAKE key exchange algorithm
       of the selected cipher suite SS:
 
       -  if the algorithm is based on Diffie-Hellman, the device
@@ -590,8 +599,8 @@ U                              V                                       W
    = -TBD2 and ead_value = Voucher.
 
    The voucher is an assertion to U that W has authorized V.  It is
-   encrypted using the EDHOC AEAD algorithm of the selected cipher suite
-   SS specified in SUITES_I of EDHOC message_1.  It consists of the
+   encrypted using the LAKE AEAD algorithm of the selected cipher suite
+   SS specified in SUITES_I of LAKE message_1.  It consists of the
    'ciphertext' field of a COSE_Encrypt0 object [RFC9052], which is a
    byte string, as defined below.
 
@@ -600,7 +609,7 @@ U                              V                                       W
    Its corresponding plaintext value consists of an opaque field that
    can be used by W to convey information to U, such as a voucher scope.
    The authentication tag present in the ciphertext is also bound to the
-   current EDHOC session, the identity of U, and the credential of V as
+   current LAKE session, the identity of U, and the credential of V as
    described below.
 
    *  The encryption key K and nonce IV are derived as specified below.
@@ -624,15 +633,15 @@ U                              V                                       W
    *  OPAQUE_INFO is an opaque field provided by the application.  If
       present, it will contain application data that W may want to
       convey to U, e.g., a voucher scope.  Note that OPAQUE_INFO is
-      opaque when viewed as an information element in EDHOC.  It is
+      opaque when viewed as an information element in LAKE.  It is
       opaque to V, while the application in U and W can read its
       contents.
 
    *  H_12 is H(H(message_1), message_2), used to bind the voucher to
-      the current EDHOC session.  It is computed using the EDHOC hash
+      the current LAKE session.  It is computed using the LAKE hash
       algorithm of the selected cipher suite SS specified in SUITES_I of
-      EDHOC message_1.  H_12 is sent to W as part of the voucher
-      request, see Section 4.5.1.
+      LAKE message_1.  H_12 is sent to W as part of the voucher request,
+      see Section 4.5.1.
 
    *  ID_CRED_U is the identifier of CRED_U transmitted via the voucher
       request.  It is a CBOR byte string whose value is the CBOR
@@ -658,7 +667,7 @@ U                              V                                       W
 
    *  context = h'' (the empty CBOR string)
 
-   *  length is length of the key of the EDHOC AEAD algorithm in bytes
+   *  length is length of the key of the LAKE AEAD algorithm in bytes
 
    The derivation of IV = EDHOC_Expand(PRK, info, length) uses the
    following input to the info struct (see Section 4.2):
@@ -667,38 +676,36 @@ U                              V                                       W
 
    *  context = h'' (the empty CBOR string)
 
-   *  length is length of the nonce of the EDHOC AEAD algorithm in bytes
+   *  length is length of the nonce of the LAKE AEAD algorithm in bytes
 
 4.4.  Device <-> Authenticator (U <-> V)
 
    This section describes the processing in U and V, which includes the
-   EDHOC protocol, see Figure 3.  Normal EDHOC processing is omitted
-   here.
+   LAKE protocol, see Figure 3.  Normal LAKE processing is omitted here.
 
 4.4.1.  Message 1
 
 4.4.1.1.  Processing in U
 
-   U composes EDHOC message_1 using authentication method, identifiers,
+   U composes LAKE message_1 using authentication method, identifiers,
    etc. according to an agreed application profile, see Section 3.9 of
    [RFC9528].  The selected cipher suite, in this document denoted SS,
    applies also to the interaction with W as detailed in Section 4.2, in
    particular, with respect to the key exchange algorithm used between U
-   and W.  U sends EDHOC message_1 to V.
+   and W.  U sends LAKE message_1 to V.
 
 4.4.1.2.  Processing in V
 
-   V processes EDHOC message_1 as specified in [RFC9528].
+   V processes LAKE message_1 as specified in [RFC9528].
 
-   Note that as part of normal EDHOC processing, U and V negotiate a
+   Note that as part of normal LAKE processing, U and V negotiate a
    selected cipher suite SS, as specified in Section 6.3.1 of [RFC9528].
 
 4.4.2.  Message 2
 
 4.4.2.1.  Processing in V
 
-   V composes EDHOC message_2 as specified in Section 5.3.2 of
-   [RFC9528].
+   V composes LAKE message_2 as specified in Section 5.3.2 of [RFC9528].
 
    The type of CRED_V may depend on the selected mechanism for the
    establishment of a secure channel between V and W, See Table 1.
@@ -712,7 +719,7 @@ U                              V                                       W
 
 4.4.2.2.  Processing in U
 
-   U receives EDHOC message_2 from V and processes it as specified in
+   U receives LAKE message_2 from V and processes it as specified in
    Section 5.3.3 of [RFC9528].  At this stage, V has proven possession
    of the private key corresponding to CRED_V, but U does not know
    whether V is authorized.  If a Voucher is used, U learns this when it
@@ -722,25 +729,25 @@ U                              V                                       W
 
 4.4.3.1.  Processing in U
 
-   U prepares EDHOC message_3 with EAD item (-TBD1, Voucher_Info)
+   U prepares LAKE message_3 with EAD item (-TBD1, Voucher_Info)
    included in EAD_3, where Voucher_Info is specified in Section 4.3.
    The negative sign indicates that the EAD item is critical, see
    Section 3.8 of [RFC9528].
 
 4.4.3.2.  Processing in V
 
-   V receives EDHOC message_3 from U and processes it as specified in
+   V receives LAKE message_3 from U and processes it as specified in
    Section 5.4.3 of [RFC9528], with the additional step of processing
    the EAD item in EAD_3.  Since the EAD item is critical, if V does not
    recognize it or it contains information that V cannot process, then V
-   MUST abort the EDHOC session, see Section 3.8 of [RFC9528].  The
+   MUST abort the LAKE session, see Section 3.8 of [RFC9528].  The
    ead_label = -TBD1 triggers the voucher request to W as described in
    Section 4.5.  The exchange between V and W needs to be completed
-   successfully for the EDHOC session to be continued.  That is, if V
+   successfully for the LAKE session to be continued.  That is, if V
    does not receive a valid Voucher Response from W, then V MUST abort
-   the EDHOC session with U.
+   the LAKE session with U.
 
-   As part of normal processing of EDHOC message_3, V must verify the
+   As part of normal processing of LAKE message_3, V must verify the
    credential of U.  It is up to the application to decide whether to
    verify the credential of U before or after the voucher request to W,
    see pre- and post-verification processing of EAD items in
@@ -749,19 +756,19 @@ U                              V                                       W
    In case V has access to a credential database, it MAY query it with
    ID_CRED_I to obtain a corresponding CRED_U and verify the identity of
    U before making the Voucher request to W.  If the verification of
-   CRED_U fails, the EDHOC session is aborted.  In this scenario, the
-   EAD item in EAD_3 is processed as a post-verification item
+   CRED_U fails, the LAKE session is aborted.  In this scenario, the EAD
+   item in EAD_3 is processed as a post-verification item
    [I-D.ietf-lake-edhoc-impl-cons].
 
    Alternatively, V MAY proceed and perform a voucher request and wait
    for a voucher response.  If the response contains CRED_U, V then
-   continues processing EDHOC message_3 where it verifies the credential
+   continues processing LAKE message_3 where it verifies the credential
    of U.  Even upon reception of a successful voucher response from W,
-   if the verification of CRED_U fails, the EDHOC session is aborted.
-   In this scenario, the EAD item in EAD_3 is processed as a pre-
+   if the verification of CRED_U fails, the LAKE session is aborted.  In
+   this scenario, the EAD item in EAD_3 is processed as a pre-
    verification item [I-D.ietf-lake-edhoc-impl-cons].
 
-   In case V fails to obtain CRED_U, V MUST abort the EDHOC session with
+   In case V fails to obtain CRED_U, V MUST abort the LAKE session with
    U.
 
 4.4.4.  Message 4
@@ -771,24 +778,24 @@ U                              V                                       W
    At this point, V has authenticated U and received a valid voucher
    response from W as described in Section 4.5.
 
-   V prepares EDHOC message_4 where, if the voucher response contains a
+   V prepares LAKE message_4 where, if the voucher response contains a
    voucher, V includes the critical EAD item (-TBD2, Voucher) in EAD_4,
    i.e., ead_label = -TBD2 and ead_value = Voucher, as specified in
    Section 4.3.2.
 
 4.4.4.2.  Processing in U
 
-   U receives EDHOC message_4 from V and processes it as specified in
+   U receives LAKE message_4 from V and processes it as specified in
    Section 5.5.3 of [RFC9528], with the additional step of processing
    EAD_4.
 
    If EAD_4 contains an EAD item with label = -TBD2, U MUST verify the
    Voucher using H_12, ID_CRED_U, CRED_V, and the keys derived as in
-   Section 4.3.2.  If the verification fails then U MUST abort the EDHOC
+   Section 4.3.2.  If the verification fails then U MUST abort the LAKE
    session.
 
    If U does not recognize the EAD item or the EAD item contains
-   information that U cannot process, then U MUST abort the EDHOC
+   information that U cannot process, then U MUST abort the LAKE
    session, see Section 3.8 of [RFC9528].
 
    If OPAQUE_INFO is present, it is made available to the application.
@@ -796,7 +803,7 @@ U                              V                                       W
 4.5.  Authenticator <-> Enrollment Server (V <-> W)
 
    It is assumed that V and W have set up a secure connection, W has
-   accessed the authentication credential CRED_V to be used in the EDHOC
+   accessed the authentication credential CRED_V to be used in the LAKE
    session between V and U, and that W has verified that V is in
    possession of the private key corresponding to CRED_V, see
    Section 3.2 and Section 3.3.  V and W run the Voucher Request/
@@ -819,8 +826,8 @@ U                              V                                       W
 
    where
 
-   *  SS is the selected cipher suite used in the EDHOC session between
-      U and V.
+   *  SS is the selected cipher suite used in the LAKE session between U
+      and V.
 
    *  EK_CT is either an ephemeral DH public key or a KEM ciphertext set
       by U, as defined in Section 4.3.
@@ -829,8 +836,8 @@ U                              V                                       W
       defined in Section 4.3.2.
 
    *  ID_CRED_U is an identifier of CRED_U and is used as the identity
-      of U during ELA execution, see Section 3.1.  It is encoded as in
-      Section 4.3.2.
+      of U during protocol execution, see Section 3.1.  It is encoded as
+      in Section 4.3.2.
 
    *  Fetch_CRED_U is a flag indicating whether W should try to retrieve
       and return the credential CRED_U corresponding to ID_CRED_U.
@@ -852,7 +859,7 @@ U                              V                                       W
       CRED_U.
 
    W verifies that it supports the cipher suite SS, and uses the
-   corresponding EDHOC Key Exchange Algorithm to determine whether EK_CT
+   corresponding LAKE Key Exchange Algorithm to determine whether EK_CT
    contains an ephemeral Diffie-Hellman public key or a KEM ciphertext.
 
    W uses H_12 as a session identifier, and associates it with the
@@ -906,7 +913,7 @@ U                              V                                       W
       if Fetch_CRED_U was set in the voucher request and W successfully
       retrieved the credential.
 
-   The map labels are taken from the "ELA Voucher Response Parameters"
+   The map labels are taken from the "Voucher Response Parameters"
    registry, see Section 7.4.  Since both parameters are optional, the
    use of labels allows V to determine which of them is present in the
    Voucher_Response.  The labels also allow extending the
@@ -921,17 +928,17 @@ U                              V                                       W
    parses Voucher_Response and extracts the Voucher and CRED_U, if
    present.  V MUST ignore any parameter with a label that it does not
    recognize.  If the voucher response is successfully received from W,
-   then V responds to U with EDHOC message_4 as described in
+   then V responds to U with LAKE message_4 as described in
    Section 4.4.4.1.
 
 4.6.  Error Handling
 
-   This section specifies a new EDHOC error code and how it is used in
-   ELA.
+   This section specifies a new LAKE error code and how it is used by
+   this protocol.
 
-4.6.1.  EDHOC Error "Access denied"
+4.6.1.  LAKE Error "Access denied"
 
-   This section specifies the new EDHOC error "Access denied", see
+   This section specifies the new LAKE error "Access denied", see
    Figure 4.
 
   +----------+----------------+----------------------------------------+
@@ -940,12 +947,12 @@ U                              V                                       W
   |     TBD3 | error_content  | Access denied                          |
   +----------+----------------+----------------------------------------+
 
-  Figure 4: EDHOC error code and error information for ‘Access denied’.
+   Figure 4: LAKE error code and error information for ‘Access denied’.
 
    Error code TBD3 is used to indicate to the receiver that access
-   control has been applied and the sender has aborted the EDHOC
-   session.  The ERR_INFO field is of type error_content, which is a
-   CBOR array consisting of an integer and an optional byte string.
+   control has been applied and the sender has aborted the LAKE session.
+   The ERR_INFO field is of type error_content, which is a CBOR array
+   consisting of an integer and an optional byte string.
 
    error_content = [
      REJECT_TYPE:      int,
@@ -974,15 +981,16 @@ U                              V                                       W
 
 4.6.2.  Error handling in W, V, and U
 
-   ELA uses the EDHOC Error "Access denied" in the following way:
+   This protocol uses the LAKE Error "Access denied" in the following
+   way:
 
    *  W generates error_content and transfers it to V via the secure
       connection.  If REJECT_TYPE is 1, then REJECT_INFO is encrypted
-      from W to U using the EDHOC AEAD algorithm.  W signals the error
+      from W to U using the LAKE AEAD algorithm.  W signals the error
       via an appropriate status code in the REST interface, as defined
       in Section 5.4.1.
 
-   *  V receives error_content, prepares an "Access denied" EDHOC error
+   *  V receives error_content, prepares an "Access denied" LAKE error
       message, and sends it to U.
 
    *  U receives the error message and extracts the error_content.  If
@@ -1006,18 +1014,18 @@ U                              V                                       W
       information about the error.  It may contain, for example, a list
       of suggested Vs through which U should join instead.
 
-   *  H_12 is the hash of EDHOC message_1 and message_2, obtained from
+   *  H_12 is the hash of LAKE message_1 and message_2, obtained from
       the associated voucher request, see Section 4.5.1.
 
 4.7.  Reverse flow with U as Responder
 
-   This section presents a protocol variant in which U is the EDHOC
+   This section presents a protocol variant in which U is the LAKE
    Responder.  This may allow optimizations in certain constrained
    network technologies.  For example, one use case is having V
    broadcast message_1, to which U responds with a message_2 whose EAD_2
    field contains Voucher_Info.
 
-   Note that this is different from the EDHOC reverse message flow
+   Note that this is different from the LAKE reverse message flow
    defined in Appendix A.2.2 of [RFC9528], since no assumption is made
    about whether U or V is a CoAP server [RFC7252].
 
@@ -1025,21 +1033,21 @@ U                              V                                       W
 
    For clarity, the regular flow with U as Initiator, as described in
    Section 4.1 and Section 4.4, is presented first.  Note that
-   Voucher_Info and Voucher are carried in EDHOC message_3 and
-   message_4, respectively.
+   Voucher_Info and Voucher are carried in LAKE message_3 and message_4,
+   respectively.
 
   +-----+-----+                   +-----------+
   |     U     |                   |     V     |
   | Initiator |                   | Responder |
   +-----+-----+                   +-----+-----+
         |                               |
-        |       EDHOC message_1         |
+        |        LAKE message_1         |
         +------------------------------>|
         |                               |
-        |       EDHOC message_2         |
+        |        LAKE message_2         |
         +<------------------------------|
         |                               |
-        |       EDHOC message_3         |                              W
+        |        LAKE message_3         |                              W
         +------------------------------>|                              |
         | EAD_3 = (-TBD1, Voucher_info) |                              |
         |                               |             VREQ             |
@@ -1051,29 +1059,29 @@ U                              V                                       W
         |                               |<-----------------------------+
         |                               |      (?Voucher, ?CRED_U)     |
         |                               |
-        |       EDHOC message_4         |
+        |        LAKE message_4         |
         +<------------------------------|
         |   ?EAD_4 = (-TBD2, Voucher)   |
         |                               |
 
-         Figure 6: In ELA regular flow, U is the EDHOC Initiator.
+         Figure 6: In the regular flow, U is the LAKE Initiator.
 
-   In the ELA regular flow, once message_4 processing is finalized
+   In the regular flow, once message_4 processing is finalized
    (including processing of EAD_4), both U and V are authorized to
    interact.
 
 4.7.2.  U is the Responder
 
-   ELA also works with U as the EDHOC Responder, a setup referred to as
-   the "ELA reverse flow", as shown in Figure 7.
+   The protocol also works with U as the LAKE Responder, a setup
+   referred to as the "reverse flow", as shown in Figure 7.
 
    This variant is presented as a set of changes to the regular protocol
    flow.  That is, this section only describes the differences in
-   processing, when compared to the ELA regular flow.
+   processing, when compared to the regular flow.
 
-   Here is a summary of the changes needed in the ELA reverse flow:
+   Here is a summary of the changes needed in the reverse flow:
 
-   *  Voucher_Info and Voucher are transported in EDHOC message_2 and
+   *  Voucher_Info and Voucher are transported in LAKE message_2 and
       message_3, respectively (instead of message_3 and message_4).
 
    *  The EAD_2 and EAD_3 fields carry critical EAD items identified
@@ -1098,10 +1106,10 @@ U                              V                                       W
         |       Trigger Message         |
         +- - - - - - - - - - - - - - - >|
         |                               |
-        |       EDHOC message_1         |
+        |        LAKE message_1         |
         +<------------------------------|
         |                               |
-        |       EDHOC message_2         |                              W
+        |        LAKE message_2         |                              W
         +------------------------------>|                              |
         | EAD_2 = (-TBD1, Voucher_info) |                              |
         |                               |             VREQ             |
@@ -1113,17 +1121,17 @@ U                              V                                       W
         |                               |<-----------------------------+
         |                               |      (?Voucher, ?CRED_U)     |
         |                               |
-        |     EDHOC message_3           |
+        |      LAKE message_3           |
         +<------------------------------|
         |   ?EAD_3 = (-TBD2, Voucher)   |
         |                               |
         |                               |
 
-               Figure 7: ELA when U is the EDHOC Responder.
+          Figure 7: Reverse flow, where U is the LAKE Responder.
 
-   The following sections detail how the processing of ELA reverse flow
+   The following sections detail how the processing of the reverse flow
    changes in each of the three security sessions (U-W, U-V, V-W), when
-   compared to the baseline ELA regular flow described in sections
+   compared to the baseline regular flow described in sections
    Section 4.1 to Section 4.6.
 
 4.7.2.1.  Reverse U <-> W
@@ -1179,8 +1187,7 @@ U                              V                                       W
 
    *  U processes message_3 and the EAD item in EAD_3.
 
-   The ELA reverse flow does not require sending a final EDHOC
-   message_4.
+   The reverse flow does not require sending a final LAKE message_4.
 
 4.7.2.3.  Reverse V <-> W
 
@@ -1197,17 +1204,17 @@ U                              V                                       W
 
 4.7.3.  Interoperability considerations
 
-   A Device (U) MUST implement one of the ELA flows, and it MAY choose
+   A Device (U) MUST implement one of the two flows, and it MAY choose
    to implement both.
 
    V MUST support both regular and reverse flows.
 
    From the point of view of W, there is no difference whether U and V
-   run as EDHOC Initiator or Responder.
+   run as LAKE Initiator or Responder.
 
 4.7.4.  Security implications
 
-   Voucher_Info and Voucher inherit the protection of the EDHOC messages
+   Voucher_Info and Voucher inherit the protection of the LAKE messages
    that carry them: message_2 and message_3 in the reverse flow,
    message_3 and message_4 in the regular flow.  In the reverse flow,
    Voucher_Info is sent in EAD_2, which is encrypted, but the encryption
@@ -1239,10 +1246,10 @@ U                              V                                       W
    the public key of CRED_V is a static key to use for key exchange),
    then V first performs a TLS handshake with W, potentially using an
    alternative, compatible authentication credential to authenticate to
-   W.  V MUST then perform an EDHOC session over the established TLS
+   W.  V MUST then perform a LAKE session over the established TLS
    connection with W, using CRED_V as its authentication credential and
    thus proving to W the possession of the private key corresponding to
-   CRED_V.  Performing the EDHOC session is REQUIRED only if V did not
+   CRED_V.  Performing the LAKE session is REQUIRED only if V did not
    authenticate with CRED_V in the TLS handshake with W.
 
    The relationship between V and W is long-lived.  HTTP/1.1 and higher
@@ -1258,18 +1265,18 @@ U                              V                                       W
    In case the scheme indicates "coaps", V MUST perform a DTLS handshake
    [RFC9147] with W and access the resources defined in Section 5.4
    using CoAP.  The normative requirements in Section 5.1 on performing
-   the DTLS handshake and EDHOC session remain the same, except that TLS
+   the DTLS handshake and LAKE session remain the same, except that TLS
    is replaced with DTLS.  As in Section 5.1, it is RECOMMENDED to allow
    reuse of the DTLS session.
 
 5.3.  Schemes "coap" and "coap+tcp"
 
    In case the scheme indicates "coap" or "coap+tcp" [RFC8323], V MUST
-   perform an EDHOC session with W, as specified in Appendix A of
+   perform a LAKE session with W, as specified in Appendix A of
    [RFC9528] and access the resources defined in Section 5.4 using
    OSCORE [RFC8613] and CoAP.  The authentication credential used by V
-   in this EDHOC session MUST be CRED_V.  As in Section 5.1, it is
-   RECOMMENDED to allow reuse of the EDHOC session.
+   in this LAKE session MUST be CRED_V.  As in Section 5.1, it is
+   RECOMMENDED to allow reuse of the LAKE session.
 
 5.4.  URIs
 
@@ -1284,7 +1291,7 @@ U                              V                                       W
 
    *  "coaps://example.com/.well-known/lake-authz"
 
-   In case of EDHOC and OSCORE:
+   In case of LAKE and OSCORE:
 
    *  "coap://example.com/.well-known/lake-authz"
 
@@ -1334,48 +1341,48 @@ U                              V                                       W
 6.  Security Considerations
 
    This specification builds on and reuses many of the security
-   constructions of EDHOC, e.g., shared secret calculation and key
-   derivation.  The security considerations of EDHOC [RFC9528] apply
-   with modifications discussed here.  These considerations apply to the
-   ELA regular flow.  For considerations about the ELA reverse flow, see
+   constructions of LAKE, e.g., shared secret calculation and key
+   derivation.  The security considerations of LAKE [RFC9528] apply with
+   modifications discussed here.  These considerations apply to the
+   regular flow.  For considerations about the reverse flow, see
    Section 4.7.
 
    The Voucher_Info and Voucher structs are sent over authenticated
    channels that are confidentiality and integrity protected between U
-   and V, i.e., in EDHOC fields EAD_3 and EAD_4.  While ELA reuses
-   several components of EDHOC, it does not reuse keys from EDHOC (such
-   as the ephemeral key G_X when using DH) to protect the fields
+   and V, i.e., in LAKE fields EAD_3 and EAD_4.  While the protocol
+   reuses several components of LAKE, it does not reuse keys from LAKE
+   (such as the ephemeral key G_X when using DH) to protect the fields
    Voucher_Info and Voucher.  Reuse of G_X is avoided since ephemeral
-   keys are expected to be used only once.  Similarly, when the EDHOC
-   key exchange algorithm is a KEM, a fresh encapsulation is performed
-   for each session.
+   keys are expected to be used only once.  Similarly, when the LAKE key
+   exchange algorithm is a KEM, a fresh encapsulation is performed for
+   each session.
 
-   ELA is compatible with the currently standardized Diffie-Hellman
-   shared secret derivation of EDHOC.  Considering cryptographic
-   recommendations by government agencies and the industry, ELA is also
-   compatible with post-quantum cryptography primitives for deriving a
-   shared secret, namely via the EK_CT field which can contain a KEM
-   ciphertext according to the selected cipher suite.  Post-quantum KEMs
-   that could be used in EDHOC are currently under standardization in
-   COSE [I-D.ietf-jose-pqc-kem].
+   The protocol is compatible with the currently standardized Diffie-
+   Hellman shared secret derivation of LAKE.  Considering cryptographic
+   recommendations by government agencies and the industry, the protocol
+   is also compatible with post-quantum cryptography primitives for
+   deriving a shared secret, namely via the EK_CT field which can
+   contain a KEM ciphertext according to the selected cipher suite.
+   Post-quantum KEMs that could be used in LAKE are currently under
+   standardization in COSE [I-D.ietf-jose-pqc-kem].
 
-   EDHOC provides identity protection of the Initiator, here the device.
-   In ELA, the device U shares its identity with an authenticated V,
-   albeit before knowing (via the Voucher received from W) whether U is
-   authorized to interact with V.
+   LAKE provides identity protection of the Initiator, here the device.
+   In this protocol, the device U shares its identity with an
+   authenticated V, albeit before knowing (via the Voucher received from
+   W) whether U is authorized to interact with V.
 
    V may rely on W for lookup of CRED_U from ID_CRED_U, or this
    credential lookup function may be separate from the authorization
    function of W, see Section 4.4.3.2.  The trust model used here is
-   that U reveals its identity to any V, before knowing if the ELA
+   that U reveals its identity to any V, before knowing if the
    authorization flow will be successfully completed.  In onboarding use
    cases, U MAY choose to use an onboarding-only identity, whereas
    future operational communications can use a different identity under
    the already established secure channel.
 
-   In the ELA regular flow, EDHOC message_4 is mandatory if it carries
-   the Voucher.  Implementations MUST NOT omit message_4 when vouchers
-   in message_4 are in use.
+   In the regular flow, LAKE message_4 is mandatory if it carries the
+   Voucher.  Implementations MUST NOT omit message_4 when vouchers in
+   message_4 are in use.
 
 7.  IANA Considerations
 
@@ -1438,12 +1445,12 @@ U                              V                                       W
 
    *  Related information: None
 
-7.4.  ELA Voucher Response Parameters Registry
+7.4.  Voucher Response Parameters Registry
 
    IANA has created a new registry under the registry group "Ephemeral
    Diffie-Hellman Over COSE (EDHOC)" as follows:
 
-   Registry Name: ELA Voucher Response Parameters
+   Registry Name: Voucher Response Parameters
 
    Reference: [[this document]]
 
@@ -1467,7 +1474,7 @@ U                              V                                       W
     |         |       |    | the Device (U) |            |            |
     +---------+-------+----+----------------+------------+------------+
 
-                  Table 4: ELA Voucher Response Parameters
+                    Table 4: Voucher Response Parameters
 
           +===============+=====================================+
           | Range         | Registration Procedures             |
@@ -1479,7 +1486,7 @@ U                              V                                       W
           | 24 to 65535   | Specification Required              |
           +---------------+-------------------------------------+
 
-              Table 5: Registration Procedures for ELA Voucher
+                Table 5: Registration Procedures for Voucher
                             Response Parameters
 
    Expert reviewers should take into consideration the guidelines in
@@ -1829,38 +1836,38 @@ U                              V                                       W
 
 Appendix A.  Optimization Strategies
 
-   When ELA is used for zero-touch enrollment of IoT devices, U may have
-   little to no knowledge about Vs that are available in its vicinity.
-   This may lead to situations where U retries several times at
-   different Vs until it finds one that works.  This section presents
+   When the protocol is used for zero-touch enrollment of IoT devices, U
+   may have little to no knowledge about Vs that are available in its
+   vicinity.  This may lead to situations where U retries several times
+   at different Vs until it finds one that works.  This section presents
    two optimization strategies and different approaches to implement it.
    These strategies were developed to address scenarios where Vs are
    radio gateways to which U wants to enroll, but may also be applicable
    to other use cases.
 
-A.1.  Using EDHOC Application Profiles
+A.1.  Using LAKE Application Profiles
 
-   This section provides an example of how support for ELA can be
-   advertised using EDHOC application profiles (see Section 3.9 of
+   This section provides an example of how support for this protocol can
+   be advertised using LAKE application profiles (see Section 3.9 of
    [RFC9528]).
 
    The specification at [I-D.ietf-lake-app-profiles] defines mechanisms
    to describe and distribute parameters regarding the supported
-   capabilities of EDHOC peers.  Specifically, Section 5 of
-   [I-D.ietf-lake-app-profiles] describes how EDHOC peers can advertise
-   supported profiles by using fields EAD_1 and EAD_2 in EDHOC message_1
+   capabilities of LAKE peers.  Specifically, Section 5 of
+   [I-D.ietf-lake-app-profiles] describes how LAKE peers can advertise
+   supported profiles by using fields EAD_1 and EAD_2 in LAKE message_1
    and message_2, respectively.
 
-   Since the ELA regular flow uses message_3 and message_4, peers can
-   advertise support for ELA, and refrain from attempting the protocol
-   in case one does not support it.  In the case of the reverse flow, V
-   can advertise a profile in message_1, while the protocol happens in
-   message_2 and message_3.
+   Since the regular flow uses message_3 and message_4, peers can
+   advertise support for this protocol, and refrain from attempting the
+   protocol in case one does not support it.  In the case of the reverse
+   flow, V can advertise a profile in message_1, while the protocol
+   happens in message_2 and message_3.
 
-   For example, to advertise support for ELA in the regular flow, U
-   prepares EAD_1 containing an item where ead_label = -TBD_EAD_LABEL
-   and ead_value encodes a profile_id_with_eads, containing the
-   following value:
+   For example, to advertise support for this protocol in the regular
+   flow, U prepares EAD_1 containing an item where ead_label =
+   -TBD_EAD_LABEL and ead_value encodes a profile_id_with_eads,
+   containing the following value:
 
    <<
       true,                                   / advertise_flag /
@@ -1872,9 +1879,9 @@ A.1.  Using EDHOC Application Profiles
    *  true indicates that U expects an analogous advertisement from V in
       EAD_2, see Section 5.1 of [I-D.ietf-lake-app-profiles]
 
-   *  APP-PROF-MINIMAL-CS-2 corresponds to a well-known EDHOC
-      application profile (Method 3; Cipher Suite 2; CCS; kid), see
-      Section 8 of [I-D.ietf-lake-app-profiles]
+   *  APP-PROF-MINIMAL-CS-2 corresponds to a well-known LAKE application
+      profile (Method 3; Cipher Suite 2; CCS; kid), see Section 8 of
+      [I-D.ietf-lake-app-profiles]
 
    *  TBD1 and TBD2 correspond to the EAD labels registered in this
       document, see Section 7
@@ -1887,8 +1894,8 @@ A.1.  Using EDHOC Application Profiles
       [e'APP-PROF-EXTENSIVE', TBD1, TBD2]  / profile_id_with_eads /
    >>
 
-   Where APP-PROF-EXTENSIVE corresponds to a well-known EDHOC
-   application profile, see Section 8 of [I-D.ietf-lake-app-profiles].
+   Where APP-PROF-EXTENSIVE corresponds to a well-known LAKE application
+   profile, see Section 8 of [I-D.ietf-lake-app-profiles].
 
    Note to RFC Editor: Please replace all occurrences of TBD_EAD_LABEL
    with the value assigned by IANA to the "Supported LAKE application
@@ -1896,7 +1903,7 @@ A.1.  Using EDHOC Application Profiles
    as requested in Section 11.5 of [I-D.ietf-lake-app-profiles].  Please
    remove this note before publication.
 
-A.2.  V advertises support for ELA
+A.2.  V advertises support for Authorization over LAKE
 
    In this strategy, V shares some information (V_INFO) with a potential
    U, that can help it decide whether to try to enroll with that V.
@@ -1906,8 +1913,8 @@ A.2.  V advertises support for ELA
    technology and also on application needs.  For example, V_INFO may
    state that:
 
-   *  V implements ELA -- similarly to how EAPOL [IEEE802.1X] frames
-      state support for IEEE 802.1X.
+   *  V implements Authorization over LAKE -- similarly to how EAPOL
+      [IEEE802.1X] frames state support for IEEE 802.1X.
 
    *  V is part of a certain domain -- similarly to how Eduroam
       [RFC7593] is used in the SSID field of IEEE 802.11 packets
@@ -1954,20 +1961,21 @@ A.2.1.  V_INFO in network beacons
               |  Network advertisement (contains V_INFO)  |
               |                                           |
               |                                           |
-              |             EDHOC message_1               |
+              |              LAKE message_1               |
               +------------------------------------------>|
               |                                           |
-              |             EDHOC message_2               |
+              |              LAKE message_2               |
               +<------------------------------------------|
               |                                           |
-              |             EDHOC message_3               |
+              |              LAKE message_3               |
               +------------------------------------------>|
               |        (EAD_3 = Voucher_Info)             |
               |                                           |
 
                  ( ... protocol continues normally ... )
 
-      Figure 8: Advertising ELA using V_INFO in network-layer beacons.
+       Figure 8: Advertising Authorization over LAKE using V_INFO in
+                           network-layer beacons.
 
    This strategy can be used, for example, in IEEE 802.15.4, where an
    Enhanced Beacon [IEEE802.15.4] can be used to transmit V_INFO.
@@ -1976,17 +1984,16 @@ A.2.1.  V_INFO in network beacons
 
    This approach has the advantage of requiring minimal changes to the
    regular protocol as presented in Section 4.1, i.e., it does not
-   require using the ELA reverse flow.  It requires, however, some
-   profiling of the lower layer beacons.
+   require using the reverse flow.  It requires, however, some profiling
+   of the lower layer beacons.
 
 A.2.2.  V_INFO in EAD_1
 
-   The ELA reverse flow (see Section 4.7) allows implementing
-   advertising where U first sends a trigger packet, in the format of a
-   CoAP request that is broadcasted to the network.  When a suitable V
-   receives the solicitation, if it implements ELA, it should respond
-   with an EDHOC message_1 whose EAD_1 has value V_INFO (see
-   Appendix A.2).
+   The reverse flow (see Section 4.7) allows implementing advertising
+   where U first sends a trigger packet, in the format of a CoAP request
+   that is broadcasted to the network.  When a suitable V receives the
+   solicitation, if it implements this protocol, it should respond with
+   a LAKE message_1 whose EAD_1 has value V_INFO (see Appendix A.2).
 
            +-------+--------+                +-------+--------+
            | Resp  | Client |                | Init  | Server |
@@ -1997,41 +2004,40 @@ A.2.2.  V_INFO in EAD_1
                    +-------------------------------->|
                    |   CoAP discovery/solicitation   |
                    |                                 |
-                   |        EDHOC message_1          |
+                   |         LAKE message_1          |
                    +<--------------------------------|
                    |       (?EAD_1 = V_INFO)         |
                    |                                 |
 
                 ( ... reverse flow continues normally ... )
 
-       Figure 9: Advertising ELA using V_INFO in EAD_1, employing the
-                  EDHOC reverse flow with U as responder.
+       Figure 9: Advertising Authorization over LAKE using V_INFO in
+        EAD_1, employing the LAKE reverse flow with U as responder.
 
-   Note that V will only reply if it supports ELA.  V_INFO can be
-   structured to contain only an optional domain identifier:
+   Note that V will only reply if it supports this protocol.  V_INFO can
+   be structured to contain only an optional domain identifier:
 
    V_INFO = (
      ?DOMAIN_ID: bstr,
    )
 
    This approach enables a simple filtering mechanism, where only Vs
-   that support ELA will reply.  In addition, it may not require layer-
-   two profiling (in case the network allows transporting data before
-   authorization).
+   that support this protocol will reply.  In addition, it may not
+   require layer-two profiling (in case the network allows transporting
+   data before authorization).
 
 A.2.3.  V_INFO in a CoAP Message over Multicast
 
    In this approach, V periodically sends a CoAP request message over
    multicast conveying V_INFO as its payload, see Figure 10.  Upon
    receiving one or more CoAP messages and processing V_INFO, U can
-   decide whether or not to initiate the ELA protocol with a given V.
-   Next, U can act as Initiator and start an EDHOC session with V by
-   transporting EDHOC messages over CoAP (see Appendix A.2 of
-   [RFC9528]).  When doing so, the application can either keep U acting
-   as a server and thus employ the EDHOC reverse message flow, or
-   implement a CoAP client and thus employ the EDHOC forward message
-   flow.  The latter builds on the assumption that V also implements a
-   CoAP server.
+   decide whether or not to initiate the protocol with a given V.  Next,
+   U can act as Initiator and start a LAKE session with V by
+   transporting LAKE messages over CoAP (see Appendix A.2 of [RFC9528]).
+   When doing so, the application can either keep U acting as a server
+   and thus employ the LAKE reverse message flow, or implement a CoAP
+   client and thus employ the LAKE forward message flow.  The latter
+   builds on the assumption that V also implements a CoAP server.
 
      +--------+---------+                        +--------+---------+
      |  Init  | Cli/Ser |                        |  Resp  | Cli/Ser |
@@ -2039,24 +2045,25 @@ A.2.3.  V_INFO in a CoAP Message over Multicast
      |        U         |                        |        V         |
      +------------------+                        +------------------+
               |                                           |
-              |          POST /ela-advertisement          |
+              |         POST /authz-advertisement         |
               |<------------------------------------------+
               |     CoAP multicast (contains V_INFO)      |
               |                                           |
-              |             EDHOC message_1               |
+              |              LAKE message_1               |
               +------------------------------------------>|
               |                                           |
-              |             EDHOC message_2               |
+              |              LAKE message_2               |
               +<------------------------------------------|
               |                                           |
-              |             EDHOC message_3               |
+              |              LAKE message_3               |
               +------------------------------------------>|
               |        (EAD_3 = Voucher_Info)             |
               |                                           |
 
                  ( ... protocol continues normally ... )
 
-            Figure 10: Advertising ELA using the network layer.
+      Figure 10: Advertising Authorization over LAKE using the network
+                                   layer.
 
    The V_INFO structure is sent as part of the CoAP payload.  It is
    encoded as a CBOR sequence:
@@ -2079,7 +2086,7 @@ Appendix B.  Examples of protocol execution
 B.1.  Minimal
 
    This is a simple example that demonstrates a successful execution of
-   ELA.
+   the protocol.
 
    Premises:
 
@@ -2109,7 +2116,7 @@ B.2.  Wrong gateway
    but W denies the request because the pairing (u1, v1) is not
    configured in its access policies.
 
-   This example also illustrates how the REJECT_INFO field of the EDHOC
+   This example also illustrates how the REJECT_INFO field of the LAKE
    error Access Denied could be used, in this case to suggest that the
    device should select another gateway for the join procedure.
 
@@ -2147,7 +2154,7 @@ B.2.  Wrong gateway
        suggested gateways = [h'3963C9D05C62'].  The single element in
        the list is the 6-byte MAC address of v3, serialized as a bstr.
 
-   3.  gateway v1 assembles an EDHOC error "Access Denied" with
+   3.  gateway v1 assembles a LAKE error "Access Denied" with
        error_content, and sends it to u1
 
    4.  device u1 processes the error, decrypts REJECT_INFO, and retries

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>Lightweight Authorization using Ephemeral Diffie-Hellman Over COSE (ELA)</title>
+<title>Authorization over Lightweight Authenticated Key Exchange</title>
 <meta content="Göran Selander" name="author">
 <meta content="John Preuß Mattsson" name="author">
 <meta content="Mališa Vučinić" name="author">
 <meta content="Geovane Fedrecheski" name="author">
 <meta content="Michael Richardson" name="author">
 <meta content="
-       Ephemeral Diffie-Hellman Over COSE (EDHOC) is a lightweight authenticated key exchange protocol intended for use in constrained scenarios.
-This document specifies lightweight authorization using EDHOC (ELA).
-The procedure allows authorizing enrollment of new devices using the External Authorization Data (EAD) extension point defined in EDHOC.
-ELA is applicable to zero-touch onboarding of new devices to a constrained network leveraging trust anchors installed at manufacture time. 
+       The Lightweight Authenticated Key Exchange (LAKE) protocol is intended for use in constrained scenarios.
+This document specifies Authorization over LAKE, a lightweight authorization procedure using LAKE.
+The procedure allows authorizing enrollment of new devices using the External Authorization Data (EAD) extension point defined in LAKE.
+Authorization over LAKE is applicable to zero-touch onboarding of new devices to a constrained network leveraging trust anchors installed at manufacture time. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="Internet-Draft" name="keyword">
@@ -22,17 +22,17 @@ ELA is applicable to zero-touch onboarding of new devices to a constrained netwo
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-lake-authz.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1047,12 +1047,12 @@ svg {
 <table class="ears">
 <thead><tr>
 <td class="left">Internet-Draft</td>
-<td class="center">ELA</td>
-<td class="right">November 2026</td>
+<td class="center">Authorization over LAKE</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Selander, et al.</td>
-<td class="center">Expires 23 May 2027</td>
+<td class="center">Expires 12 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1065,12 +1065,12 @@ svg {
 <dd class="internet-draft">draft-ietf-lake-authz-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-19" class="published">19 November 2026</time>
+<time datetime="2026-12-09" class="published">9 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-23">23 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-12">12 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1096,13 +1096,13 @@ svg {
 </dd>
 </dl>
 </div>
-<h1 id="title">Lightweight Authorization using Ephemeral Diffie-Hellman Over COSE (ELA)</h1>
+<h1 id="title">Authorization over Lightweight Authenticated Key Exchange</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">Ephemeral Diffie-Hellman Over COSE (EDHOC) is a lightweight authenticated key exchange protocol intended for use in constrained scenarios.
-This document specifies lightweight authorization using EDHOC (ELA).
-The procedure allows authorizing enrollment of new devices using the External Authorization Data (EAD) extension point defined in EDHOC.
-ELA is applicable to zero-touch onboarding of new devices to a constrained network leveraging trust anchors installed at manufacture time.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">The Lightweight Authenticated Key Exchange (LAKE) protocol is intended for use in constrained scenarios.
+This document specifies Authorization over LAKE, a lightweight authorization procedure using LAKE.
+The procedure allows authorizing enrollment of new devices using the External Authorization Data (EAD) extension point defined in LAKE.
+Authorization over LAKE is applicable to zero-touch onboarding of new devices to a constrained network leveraging trust anchors installed at manufacture time.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1139,7 +1139,7 @@ ELA is applicable to zero-touch onboarding of new devices to a constrained netwo
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 23 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 12 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1200,7 +1200,7 @@ ELA is applicable to zero-touch onboarding of new devices to a constrained netwo
                 <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-overview" class="internal xref">Overview</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
-                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-reuse-of-edhoc" class="internal xref">Reuse of EDHOC</a></p>
+                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-reuse-of-lake" class="internal xref">Reuse of LAKE</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
                 <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-device-enrollment-server-u-" class="internal xref">Device &lt;-&gt; Enrollment Server (U &lt;-&gt; W)</a></p>
@@ -1252,7 +1252,7 @@ ELA is applicable to zero-touch onboarding of new devices to a constrained netwo
                 <p id="section-toc.1-1.7.2.3.1"><a href="#section-7.3" class="auto internal xref">7.3</a>.  <a href="#name-the-well-known-uri-registry" class="internal xref">The Well-Known URI Registry</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.4">
-                <p id="section-toc.1-1.7.2.4.1"><a href="#section-7.4" class="auto internal xref">7.4</a>.  <a href="#name-ela-voucher-response-parame" class="internal xref">ELA Voucher Response Parameters Registry</a></p>
+                <p id="section-toc.1-1.7.2.4.1"><a href="#section-7.4" class="auto internal xref">7.4</a>.  <a href="#name-voucher-response-parameters" class="internal xref">Voucher Response Parameters Registry</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.5">
                 <p id="section-toc.1-1.7.2.5.1"><a href="#section-7.5" class="auto internal xref">7.5</a>.  <a href="#name-media-types-registry" class="internal xref">Media Types Registry</a></p>
@@ -1277,10 +1277,10 @@ ELA is applicable to zero-touch onboarding of new devices to a constrained netwo
             <p id="section-toc.1-1.9.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-optimization-strategies" class="internal xref">Optimization Strategies</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
-                <p id="section-toc.1-1.9.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-using-edhoc-application-pro" class="internal xref">Using EDHOC Application Profiles</a></p>
+                <p id="section-toc.1-1.9.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-using-lake-application-prof" class="internal xref">Using LAKE Application Profiles</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
-                <p id="section-toc.1-1.9.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-v-advertises-support-for-el" class="internal xref">V advertises support for ELA</a></p>
+                <p id="section-toc.1-1.9.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-v-advertises-support-for-au" class="internal xref">V advertises support for Authorization over LAKE</a></p>
 </li>
             </ul>
 </li>
@@ -1311,15 +1311,15 @@ ELA is applicable to zero-touch onboarding of new devices to a constrained netwo
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
 <p id="section-1-1">For constrained IoT deployments <span>[<a href="#I-D.ietf-iotops-7228bis" class="cite xref">I-D.ietf-iotops-7228bis</a>]</span> the overhead and processing contributed by security protocols may be significant, which motivates the specification of lightweight protocols that are optimizing, in particular, message overhead (see <span>[<a href="#I-D.ietf-lake-reqs" class="cite xref">I-D.ietf-lake-reqs</a>]</span>).
-This document describes lightweight authorization using EDHOC (ELA), a procedure for augmenting the lightweight authenticated Diffie-Hellman key exchange EDHOC <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> with third party-assisted authorization.<a href="#section-1-1" class="pilcrow">¶</a></p>
-<p id="section-1-2">ELA involves a device, a domain authenticator, and an enrollment server.
+This document describes Authorization over Lightweight Authenticated Key Exchange (Authorization over LAKE), a procedure for augmenting the Lightweight Authenticated Key Exchange (LAKE) protocol <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> with third party-assisted authorization.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">Authorization over LAKE involves a device, a domain authenticator, and an enrollment server.
 The device and domain authenticator perform mutual authentication and authorization, assisted by the enrollment server that provides relevant authorization information to the device (a "voucher") and to the authenticator. The high-level model is similar to BRSKI <span>[<a href="#RFC8995" class="cite xref">RFC8995</a>]</span>.<a href="#section-1-2" class="pilcrow">¶</a></p>
-<p id="section-1-3">In this document, the target interaction for which authorization is needed is "enrollment", for example joining a network for the first time (e.g., <span>[<a href="#RFC9031" class="cite xref">RFC9031</a>]</span>), but ELA can be applied to authorize other target interactions.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-3">In this document, the target interaction for which authorization is needed is "enrollment", for example joining a network for the first time (e.g., <span>[<a href="#RFC9031" class="cite xref">RFC9031</a>]</span>), but the procedure can be applied to authorize other target interactions.<a href="#section-1-3" class="pilcrow">¶</a></p>
 <p id="section-1-4">The enrollment server may represent the manufacturer of the device, or some other party with information about the device from which a trust anchor has been pre-provisioned into the device.
 The (domain) authenticator may represent the service provider or some other party controlling access to the network in which the device is enrolling.<a href="#section-1-4" class="pilcrow">¶</a></p>
-<p id="section-1-5">ELA assumes that authentication between device and authenticator is performed with EDHOC <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> and defines the integration of a lightweight authorization procedure using the External Authorization Data (EAD) fields defined in EDHOC.<a href="#section-1-5" class="pilcrow">¶</a></p>
-<p id="section-1-6">ELA enables a low message count by performing authorization in parallel with authentication during an enrollment process, instead of in sequence, which is common for network access.
-It further reuses protocol elements from EDHOC, leading to reduced message sizes on constrained links.<a href="#section-1-6" class="pilcrow">¶</a></p>
+<p id="section-1-5">The procedure assumes that authentication between device and authenticator is performed with LAKE <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> and defines the integration of a lightweight authorization procedure using the External Authorization Data (EAD) fields defined in LAKE.<a href="#section-1-5" class="pilcrow">¶</a></p>
+<p id="section-1-6">Authorization over LAKE enables a low message count by performing authorization in parallel with authentication during an enrollment process, instead of in sequence, which is common for network access.
+It further reuses protocol elements from LAKE, leading to reduced message sizes on constrained links.<a href="#section-1-6" class="pilcrow">¶</a></p>
 <p id="section-1-7">This protocol is applicable to a wide variety of settings, and can be mapped to different authorization architectures.<a href="#section-1-7" class="pilcrow">¶</a></p>
 <div id="terminology">
 <section id="section-1.1">
@@ -1327,8 +1327,9 @@ It further reuses protocol elements from EDHOC, leading to reduced message sizes
 <a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-terminology" class="section-name selfRef">Terminology</a>
         </h3>
 <p id="section-1.1-1">The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">¶</a></p>
-<p id="section-1.1-2">Readers are expected to have an understanding of Concise Binary Object Representation (CBOR) <span>[<a href="#RFC8949" class="cite xref">RFC8949</a>]</span>, Concise Data Definition Language (CDDL) <span>[<a href="#RFC8610" class="cite xref">RFC8610</a>]</span>, and EDHOC <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.
+<p id="section-1.1-2">Readers are expected to have an understanding of Concise Binary Object Representation (CBOR) <span>[<a href="#RFC8949" class="cite xref">RFC8949</a>]</span>, Concise Data Definition Language (CDDL) <span>[<a href="#RFC8610" class="cite xref">RFC8610</a>]</span>, and LAKE <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.
 <span><a href="https://rfc-editor.org/rfc/rfc9528#appendix-C.1" class="relref">Appendix C.1</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> contains some basic info about CBOR.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
+<p id="section-1.1-3">This document uses the acronym LAKE, expanded to Lightweight Authenticated Key Exchange, to denote the protocol specified as EDHOC in <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>. LAKE is also used in place of EDHOC in descriptive terms such as LAKE message_1 or LAKE EAD item. Identifiers defined literally in <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> or in IANA registries (e.g., EDHOC_Exporter, the EDHOC registries, media types, and URIs) are unchanged.<a href="#section-1.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1338,13 +1339,13 @@ It further reuses protocol elements from EDHOC, leading to reduced message sizes
       <h2 id="name-protocol-outline">
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-protocol-outline" class="section-name selfRef">Protocol Outline</a>
       </h2>
-<p id="section-2-1">The goal of ELA is to enable a (potentially constrained) device (U) to enroll into a domain over a constrained link.
+<p id="section-2-1">The goal of the procedure is to enable a (potentially constrained) device (U) to enroll into a domain over a constrained link.
 The device authenticates and enforces authorization of the (non-constrained) domain authenticator (V) with the help of a voucher conveying authorization information.
 The voucher has a similar role as in <span>[<a href="#RFC8366" class="cite xref">RFC8366</a>]</span> but should be considerably more compact.
 The domain authenticator, in turn, authenticates the device and authorizes its enrollment into the domain.
-ELA also enables scenarios where only V needs to authorize U, by allowing the voucher to be optional.<a href="#section-2-1" class="pilcrow">¶</a></p>
+The procedure also enables scenarios where only V needs to authorize U, by allowing the voucher to be optional.<a href="#section-2-1" class="pilcrow">¶</a></p>
 <p id="section-2-2">The procedure is assisted by a (non-constrained) enrollment server (W) located in a non-constrained network behind the domain authenticator, e.g., on the Internet, providing information to the device (conveyed in the voucher) and to the domain authenticator as part of the protocol.<a href="#section-2-2" class="pilcrow">¶</a></p>
-<p id="section-2-3">The objective of this document is to specify such a protocol that is lightweight over the constrained link, by reusing elements of EDHOC <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> and by shifting message overhead to the non-constrained side of the network.
+<p id="section-2-3">The objective of this document is to specify such a protocol that is lightweight over the constrained link, by reusing elements of LAKE <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> and by shifting message overhead to the non-constrained side of the network.
 See illustration in <a href="#fig-overview" class="auto internal xref">Figure 1</a>.<a href="#section-2-3" class="pilcrow">¶</a></p>
 <p id="section-2-4">Note the cardinality of the involved parties. It is expected that the domain authenticator needs to handle a large unspecified number of devices, but for a given device type or manufacturer it is expected that one or a few nodes host enrollment servers.<a href="#section-2-4" class="pilcrow">¶</a></p>
 <span id="name-overview-of-the-message-flo"></span><div id="fig-overview">
@@ -1402,7 +1403,7 @@ See illustration in <a href="#fig-overview" class="auto internal xref">Figure 1<
 </div>
 </div>
 <figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
-<a href="#name-overview-of-the-message-flo" class="selfRef">Overview of the message flow. EDHOC is used on the constrained link between U and V. Voucher_Info and Voucher are sent in EDHOC External Authorization Data (EAD). The link between V and W is not constrained.</a>
+<a href="#name-overview-of-the-message-flo" class="selfRef">Overview of the message flow. LAKE is used on the constrained link between U and V. Voucher_Info and Voucher are sent in LAKE External Authorization Data (EAD). The link between V and W is not constrained.</a>
         </figcaption></figure>
 </div>
 </section>
@@ -1412,7 +1413,7 @@ See illustration in <a href="#fig-overview" class="auto internal xref">Figure 1<
       <h2 id="name-assumptions">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-assumptions" class="section-name selfRef">Assumptions</a>
       </h2>
-<p id="section-3-1">ELA supports both the case where U is the EDHOC Initiator and the case where U is the EDHOC Responder.
+<p id="section-3-1">The procedure supports both the case where U is the LAKE Initiator and the case where U is the LAKE Responder.
 For clarity, this document presents the protocol with U as the Initiator, except in <a href="#reverse-u-responder" class="auto internal xref">Section 4.7</a>, which presents the case where U is the Responder.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <p id="section-3-2">The protocol is based on the following pre-existing relations between the device (U), the domain authenticator (V), and the enrollment server (W), see <a href="#fig-trust" class="auto internal xref">Figure 2</a>.<a href="#section-3-2" class="pilcrow">¶</a></p>
 <ul class="normal">
@@ -1427,7 +1428,7 @@ For clarity, this document presents the protocol with U as the Initiator, except
 </li>
       </ul>
 <p id="section-3-4">Each of the three parties can gain protected communication with the other two during the protocol.<a href="#section-3-4" class="pilcrow">¶</a></p>
-<p id="section-3-5">V may be able to access credentials over non-constrained networks, but U may be limited to constrained networks. Implementations wishing to leverage the zero-touch capabilities of this protocol are expected to support transmission of credentials from V to U by value during the EDHOC exchange, which will impact the message size depending on the type of credential used.<a href="#section-3-5" class="pilcrow">¶</a></p>
+<p id="section-3-5">V may be able to access credentials over non-constrained networks, but U may be limited to constrained networks. Implementations wishing to leverage the zero-touch capabilities of this protocol are expected to support transmission of credentials from V to U by value during the LAKE exchange, which will impact the message size depending on the type of credential used.<a href="#section-3-5" class="pilcrow">¶</a></p>
 <span id="name-overview-of-pre-existing-re"></span><div id="fig-trust">
 <figure id="figure-2">
         <div id="section-3-6.1">
@@ -1503,9 +1504,9 @@ For clarity, this document presents the protocol with U as the Initiator, except
         <h3 id="name-device-u">
 <a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-device-u" class="section-name selfRef">Device (U)</a>
         </h3>
-<p id="section-3.1-1">To authenticate to V, the device (U) runs EDHOC in the role of Initiator with authentication credential CRED_U, for example, an X.509 certificate <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>, a C509 certificate <span>[<a href="#I-D.ietf-cose-cbor-encoded-cert" class="cite xref">I-D.ietf-cose-cbor-encoded-cert</a>]</span>, or a CBOR Web Token (CWT, <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>). CRED_U may, for example, be carried by value in ID_CRED_I of EDHOC message_3, or be provisioned to V over a non-constrained network thus leveraging a compact credential identifier in ID_CRED_I (see <a href="#fig-protocol" class="auto internal xref">Figure 3</a>).<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.1-1">To authenticate to V, the device (U) runs LAKE in the role of Initiator with authentication credential CRED_U, for example, an X.509 certificate <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>, a C509 certificate <span>[<a href="#I-D.ietf-cose-cbor-encoded-cert" class="cite xref">I-D.ietf-cose-cbor-encoded-cert</a>]</span>, or a CBOR Web Token (CWT, <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>). CRED_U may, for example, be carried by value in ID_CRED_I of LAKE message_3, or be provisioned to V over a non-constrained network thus leveraging a compact credential identifier in ID_CRED_I (see <a href="#fig-protocol" class="auto internal xref">Figure 3</a>).<a href="#section-3.1-1" class="pilcrow">¶</a></p>
 <p id="section-3.1-2">U also needs to identify itself to W, for which it reuses ID_CRED_U (see <a href="#reuse" class="auto internal xref">Section 4.2</a>).
-Note that while ID_CRED_U is typically treated as a field that only needs to be understood between two EDHOC peers (here U and V), in this case ID_CRED_U also MUST be formatted in a way that it is unambiguous to W.
+Note that while ID_CRED_U is typically treated as a field that only needs to be understood between two LAKE peers (here U and V), in this case ID_CRED_U also MUST be formatted in a way that it is unambiguous to W.
 W will use ID_CRED_U to determine if the device with this identifier is authorized to enroll with V.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
 <p id="section-3.1-3">U is also provisioned with information about W:<a href="#section-3.1-3" class="pilcrow">¶</a></p>
 <ul class="normal">
@@ -1523,14 +1524,14 @@ W will use ID_CRED_U to determine if the device with this identifier is authoriz
         <h3 id="name-domain-authenticator-v">
 <a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-domain-authenticator-v" class="section-name selfRef">Domain Authenticator (V)</a>
         </h3>
-<p id="section-3.2-1">To authenticate to U, the domain authenticator (V) runs EDHOC in the role of Responder with an authentication credential CRED_V containing a public key of V, see <a href="#V_2" class="auto internal xref">Section 4.4.2.1</a>. This proves to U the possession of the private key corresponding to the public key of CRED_V. CRED_V typically needs to be transported to U in an EDHOC message (using  ID_CRED_R = CRED_V, see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.5.2" class="relref">Section 3.5.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>) since there is no previous relation between U and V.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2-1">To authenticate to U, the domain authenticator (V) runs LAKE in the role of Responder with an authentication credential CRED_V containing a public key of V, see <a href="#V_2" class="auto internal xref">Section 4.4.2.1</a>. This proves to U the possession of the private key corresponding to the public key of CRED_V. CRED_V typically needs to be transported to U in a LAKE message (using  ID_CRED_R = CRED_V, see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.5.2" class="relref">Section 3.5.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>) since there is no previous relation between U and V.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
 <p id="section-3.2-2">V and W need to establish a secure (confidentiality and integrity protected) connection for the Voucher Request/Response protocol.
 Furthermore, W needs to access the same credential CRED_V that V uses with U (to compute the Voucher), and V needs to prove to W the possession of the private key corresponding to the public key of CRED_V.
 V MUST authenticate to W using the same credential CRED_V as with U.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
 <p id="section-3.2-3">Note that the type of credential used by V will depend on what is supported by U and W.
-U can signal its supported credential types by advertising EDHOC Application Profiles <span>[<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span>, specifically by using the "cred_types" element.<a href="#section-3.2-3" class="pilcrow">¶</a></p>
-<p id="section-3.2-4">Regarding the secure channel between V and W, the choice of protocols may affect which type of credential and EDHOC methods should be used by V.
-For example, in case V and W select (D)TLS <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span> <span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span> for the secure channel and PoP, then CRED_V is an X.509 certificate and the EDHOC method used by V is signature-based.
+U can signal its supported credential types by advertising LAKE Application Profiles <span>[<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span>, specifically by using the "cred_types" element.<a href="#section-3.2-3" class="pilcrow">¶</a></p>
+<p id="section-3.2-4">Regarding the secure channel between V and W, the choice of protocols may affect which type of credential and LAKE methods should be used by V.
+For example, in case V and W select (D)TLS <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span> <span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span> for the secure channel and PoP, then CRED_V is an X.509 certificate and the LAKE method used by V is signature-based.
 Some of the possible combinations of protocols to secure the connection between V and W are listed in <a href="#creds-table" class="auto internal xref">Table 1</a> below.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
 <span id="name-examples-of-how-to-secure-t"></span><div id="creds-table">
 <table class="center" id="table-1">
@@ -1543,26 +1544,26 @@ Some of the possible combinations of protocols to secure the connection between 
               <th class="text-left" rowspan="1" colspan="1">Secure channel between V and W</th>
               <th class="text-left" rowspan="1" colspan="1">Proof of Possession from V to W</th>
               <th class="text-left" rowspan="1" colspan="1">Type of CRED_V</th>
-              <th class="text-left" rowspan="1" colspan="1">EDHOC method used by V</th>
+              <th class="text-left" rowspan="1" colspan="1">LAKE method used by V</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">(D)TLS 1.3 with mutual authentication, where V is the client and W is the server.</td>
               <td class="text-left" rowspan="1" colspan="1">Provided by (D)TLS.</td>
-              <td class="text-left" rowspan="1" colspan="1">Restricted to types that are supported by both (D)TLS and EDHOC, e.g., X.509 certificates.</td>
+              <td class="text-left" rowspan="1" colspan="1">Restricted to types that are supported by both (D)TLS and LAKE, e.g., X.509 certificates.</td>
               <td class="text-left" rowspan="1" colspan="1">V MUST authenticate using a signature.</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">(D)TLS 1.3, where V is the client and W is the server.</td>
-              <td class="text-left" rowspan="1" colspan="1">Run an EDHOC session on top of the TLS-protected channel.</td>
-              <td class="text-left" rowspan="1" colspan="1">Any type supported by EDHOC, e.g., X.509 certificates, C509 certificates, CWT, or CCS.</td>
+              <td class="text-left" rowspan="1" colspan="1">Run a LAKE session on top of the TLS-protected channel.</td>
+              <td class="text-left" rowspan="1" colspan="1">Any type supported by LAKE, e.g., X.509 certificates, C509 certificates, CWT, or CCS.</td>
               <td class="text-left" rowspan="1" colspan="1">Any method may be used.</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">EDHOC and OSCORE, where V is the Initiator and W is the Responder.</td>
-              <td class="text-left" rowspan="1" colspan="1">Already provided by EDHOC during the setup of the secure channel.</td>
-              <td class="text-left" rowspan="1" colspan="1">Any type supported by EDHOC.</td>
+              <td class="text-left" rowspan="1" colspan="1">LAKE and OSCORE, where V is the Initiator and W is the Responder.</td>
+              <td class="text-left" rowspan="1" colspan="1">Already provided by LAKE during the setup of the secure channel.</td>
+              <td class="text-left" rowspan="1" colspan="1">Any type supported by LAKE.</td>
               <td class="text-left" rowspan="1" colspan="1">Any method may be used.</td>
             </tr>
           </tbody>
@@ -1581,7 +1582,7 @@ Some of the possible combinations of protocols to secure the connection between 
 W provides to U the authorization decision for enrollment with V in the form of a voucher (see <a href="#voucher" class="auto internal xref">Section 4.3.2</a>).
 Authorization policies are out of scope for this document.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
 <p id="section-3.3-2">Authentication credentials and communication security with V is described in <a href="#domain-auth" class="auto internal xref">Section 3.2</a>.
-To calculate the voucher, W needs access to the hash of EDHOC message_1 and message_2 (H_12), ID_CRED_U, and CRED_V as used in the EDHOC session between U and V, see <a href="#voucher" class="auto internal xref">Section 4.3.2</a>.<a href="#section-3.3-2" class="pilcrow">¶</a></p>
+To calculate the voucher, W needs access to the hash of LAKE message_1 and message_2 (H_12), ID_CRED_U, and CRED_V as used in the LAKE session between U and V, see <a href="#voucher" class="auto internal xref">Section 4.3.2</a>.<a href="#section-3.3-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.3-3.1">
             <p id="section-3.3-3.1.1">W MUST verify that CRED_V is bound to the secure connection between W and V<a href="#section-3.3-3.1.1" class="pilcrow">¶</a></p>
@@ -1608,10 +1609,10 @@ In this way, LOC_W does not need to change when a new PK_W is introduced.<a href
         <h3 id="name-overview">
 <a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-overview" class="section-name selfRef">Overview</a>
         </h3>
-<p id="section-4.1-1">The ELA protocol consists of three security sessions going on in parallel:<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1-1">The protocol consists of three security sessions going on in parallel:<a href="#section-4.1-1" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="normal type-1" id="section-4.1-2">
 <li id="section-4.1-2.1">
-            <p id="section-4.1-2.1.1">The EDHOC session between device (U) and (domain) authenticator (V)<a href="#section-4.1-2.1.1" class="pilcrow">¶</a></p>
+            <p id="section-4.1-2.1.1">The LAKE session between device (U) and (domain) authenticator (V)<a href="#section-4.1-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li id="section-4.1-2.2">
             <p id="section-4.1-2.2.1">Voucher Request/Response between authenticator (V) and enrollment server (W)<a href="#section-4.1-2.2.1" class="pilcrow">¶</a></p>
@@ -1620,8 +1621,8 @@ In this way, LOC_W does not need to change when a new PK_W is introduced.<a href
             <p id="section-4.1-2.3.1">An exchange of voucher-related information, including the voucher itself, between device (U) and enrollment server (W), mediated by the authenticator (V).<a href="#section-4.1-2.3.1" class="pilcrow">¶</a></p>
 </li>
         </ol>
-<p id="section-4.1-3"><a href="#fig-protocol" class="auto internal xref">Figure 3</a> provides an overview of the message flow detailed in this section. An outline of EDHOC is given in <span><a href="https://rfc-editor.org/rfc/rfc9528#section-2" class="relref">Section 2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.<a href="#section-4.1-3" class="pilcrow">¶</a></p>
-<span id="name-overview-of-ela-w-assisted-"></span><div id="fig-protocol">
+<p id="section-4.1-3"><a href="#fig-protocol" class="auto internal xref">Figure 3</a> provides an overview of the message flow detailed in this section. An outline of LAKE is given in <span><a href="https://rfc-editor.org/rfc/rfc9528#section-2" class="relref">Section 2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.<a href="#section-4.1-3" class="pilcrow">¶</a></p>
+<span id="name-overview-of-authorization-o"></span><div id="fig-protocol">
 <figure id="figure-3">
           <div id="section-4.1-4.1">
             <div class="alignCenter art-svg artwork" id="section-4.1-4.1.1">
@@ -1683,14 +1684,14 @@ In this way, LOC_W does not need to change when a new PK_W is introduced.<a href
                   <text x="468" y="148">w.r.t.</text>
                   <text x="524" y="148">CRED_V</text>
                   <text x="380" y="180">(e.g.,</text>
-                  <text x="436" y="180">EDHOC)</text>
+                  <text x="432" y="180">LAKE)</text>
                   <text x="228" y="276">CORE</text>
                   <text x="284" y="276">PROTOCOL</text>
-                  <text x="104" y="340">EDHOC</text>
+                  <text x="108" y="340">LAKE</text>
                   <text x="168" y="340">message_1</text>
-                  <text x="104" y="388">EDHOC</text>
+                  <text x="108" y="388">LAKE</text>
                   <text x="168" y="388">message_2</text>
-                  <text x="104" y="452">EDHOC</text>
+                  <text x="108" y="452">LAKE</text>
                   <text x="168" y="452">message_3</text>
                   <text x="68" y="484">(EAD_3</text>
                   <text x="104" y="484">=</text>
@@ -1709,7 +1710,7 @@ In this way, LOC_W does not need to change when a new PK_W is introduced.<a href
                   <text x="484" y="596">(VRES)</text>
                   <text x="372" y="628">(?Voucher,</text>
                   <text x="452" y="628">?CRED_U)</text>
-                  <text x="104" y="660">EDHOC</text>
+                  <text x="108" y="660">LAKE</text>
                   <text x="168" y="660">message_4</text>
                   <text x="104" y="692">(?EAD_4</text>
                   <text x="144" y="692">=</text>
@@ -1719,29 +1720,29 @@ In this way, LOC_W does not need to change when a new PK_W is introduced.<a href
 </div>
 </div>
 <figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
-<a href="#name-overview-of-ela-w-assisted-" class="selfRef">Overview of ELA: W-assisted authorization of U and V to each other: EDHOC between U and V, and Voucher Request/Response between V and W. Before the protocol, V and W are assumed to have established a secure channel and performed proof of possession of relevant keys. Credential lookup of CRED_U may involve W or other credential database.</a>
+<a href="#name-overview-of-authorization-o" class="selfRef">Overview of Authorization over LAKE: W-assisted authorization of U and V to each other: LAKE between U and V, and Voucher Request/Response between V and W. Before the protocol, V and W are assumed to have established a secure channel and performed proof of possession of relevant keys. Credential lookup of CRED_U may involve W or other credential database.</a>
           </figcaption></figure>
 </div>
 </section>
 </div>
 <div id="reuse">
 <section id="section-4.2">
-        <h3 id="name-reuse-of-edhoc">
-<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-reuse-of-edhoc" class="section-name selfRef">Reuse of EDHOC</a>
+        <h3 id="name-reuse-of-lake">
+<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-reuse-of-lake" class="section-name selfRef">Reuse of LAKE</a>
         </h3>
-<p id="section-4.2-1">The ELA protocol illustrated in <a href="#fig-protocol" class="auto internal xref">Figure 3</a> reuses several components of EDHOC:<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.2-1">The protocol illustrated in <a href="#fig-protocol" class="auto internal xref">Figure 3</a> reuses several components of LAKE:<a href="#section-4.2-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.2-2.1">
-            <p id="section-4.2-2.1.1">SUITES_I includes the cipher suite for EDHOC selected by U, and also defines the algorithms used between U and W (see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.6" class="relref">Section 3.6</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>):<a href="#section-4.2-2.1.1" class="pilcrow">¶</a></p>
+            <p id="section-4.2-2.1.1">SUITES_I includes the cipher suite for LAKE selected by U, and also defines the algorithms used between U and W (see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.6" class="relref">Section 3.6</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>):<a href="#section-4.2-2.1.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.2-2.1.2.1">
-                <p id="section-4.2-2.1.2.1.1">EDHOC AEAD algorithm: used to generate the voucher<a href="#section-4.2-2.1.2.1.1" class="pilcrow">¶</a></p>
+                <p id="section-4.2-2.1.2.1.1">LAKE AEAD algorithm: used to generate the voucher<a href="#section-4.2-2.1.2.1.1" class="pilcrow">¶</a></p>
 </li>
               <li class="normal" id="section-4.2-2.1.2.2">
-                <p id="section-4.2-2.1.2.2.1">EDHOC hash algorithm: used for key derivation<a href="#section-4.2-2.1.2.2.1" class="pilcrow">¶</a></p>
+                <p id="section-4.2-2.1.2.2.1">LAKE hash algorithm: used for key derivation<a href="#section-4.2-2.1.2.2.1" class="pilcrow">¶</a></p>
 </li>
               <li class="normal" id="section-4.2-2.1.2.3">
-                <p id="section-4.2-2.1.2.3.1">EDHOC key exchange algorithm: used to calculate the shared secret between U and W<a href="#section-4.2-2.1.2.3.1" class="pilcrow">¶</a></p>
+                <p id="section-4.2-2.1.2.3.1">LAKE key exchange algorithm: used to calculate the shared secret between U and W<a href="#section-4.2-2.1.2.3.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
 </li>
@@ -1756,7 +1757,7 @@ V may obtain CRED_U from W by setting the Fetch_CRED_U flag in the Voucher Reque
 By default, CRED_V is transported in ID_CRED_R in message_2, see <a href="#V_2" class="auto internal xref">Section 4.4.2.1</a>.<a href="#section-4.2-2.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-4.2-3">The protocol also reuses the EDHOC_Extract and EDHOC_Expand key derivation from EDHOC (see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-4" class="relref">Section 4</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>).<a href="#section-4.2-3" class="pilcrow">¶</a></p>
+<p id="section-4.2-3">The protocol also reuses the EDHOC_Extract and EDHOC_Expand key derivation from LAKE (see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-4" class="relref">Section 4</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>).<a href="#section-4.2-3" class="pilcrow">¶</a></p>
 <p id="section-4.2-4">The intermediate pseudo-random key PRK is derived using EDHOC_Extract():<a href="#section-4.2-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.2-5.1">
@@ -1766,7 +1767,7 @@ By default, CRED_V is transported in ID_CRED_R in message_2, see <a href="#V_2" 
                 <p id="section-4.2-5.1.2.1.1">where salt = 0x (the zero-length byte string)<a href="#section-4.2-5.1.2.1.1" class="pilcrow">¶</a></p>
 </li>
               <li class="normal" id="section-4.2-5.1.2.2">
-                <p id="section-4.2-5.1.2.2.1">Computation of IKM depends on the EDHOC key exchange algorithm of the selected cipher suite SS.<a href="#section-4.2-5.1.2.2.1" class="pilcrow">¶</a></p>
+                <p id="section-4.2-5.1.2.2.1">Computation of IKM depends on the LAKE key exchange algorithm of the selected cipher suite SS.<a href="#section-4.2-5.1.2.2.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.2-5.1.2.2.2.1">
                     <p id="section-4.2-5.1.2.2.2.1.1">If the algorithm is based on Diffie-Hellman, IKM is computed as an ECDH cofactor Diffie-Hellman shared secret from the public key of W, PK_W, and the private key corresponding to G_U (or vice versa), see Section 5.7.1.2 of <span>[<a href="#NIST-800-56A" class="cite xref">NIST-800-56A</a>]</span> and <a href="#U-W" class="auto internal xref">Section 4.3</a>.<a href="#section-4.2-5.1.2.2.2.1.1" class="pilcrow">¶</a></p>
@@ -1779,7 +1780,7 @@ By default, CRED_V is transported in ID_CRED_R in message_2, see <a href="#V_2" 
             </ul>
 </li>
         </ul>
-<p id="section-4.2-6">The output keying material OKM is derived from PRK using EDHOC_Expand(), which is defined in terms of the EDHOC hash algorithm of the selected cipher suite SS, see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-4.1.2" class="relref">Section 4.1.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>:<a href="#section-4.2-6" class="pilcrow">¶</a></p>
+<p id="section-4.2-6">The output keying material OKM is derived from PRK using EDHOC_Expand(), which is defined in terms of the LAKE hash algorithm of the selected cipher suite SS, see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-4.1.2" class="relref">Section 4.1.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>:<a href="#section-4.2-6" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.2-7.1">
             <p id="section-4.2-7.1.1">OKM = EDHOC_Expand(PRK, info, length)<a href="#section-4.2-7.1.1" class="pilcrow">¶</a></p>
@@ -1796,9 +1797,9 @@ info = (
 )
 </pre><a href="#section-4.2-8" class="pilcrow">¶</a>
 </div>
-<p id="section-4.2-9">Finally, since the ELA authorization flow happens in EDHOC message_3 and message_4, ELA is also compatible with EDHOC application profiles, as defined in <span>[<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span> where advertisement of supported profiles happens in message_1 and message_2.
-This can be used, for example, to enable U or V to learn about each other's capability for executing the ELA protocol, see <a href="#ela-profile" class="auto internal xref">Appendix A.1</a>.
-Specifically, support for ELA can be advertised by indicating support for EAD items defined in this document.<a href="#section-4.2-9" class="pilcrow">¶</a></p>
+<p id="section-4.2-9">Finally, since the authorization flow happens in LAKE message_3 and message_4, the protocol is also compatible with LAKE application profiles, as defined in <span>[<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span> where advertisement of supported profiles happens in message_1 and message_2.
+This can be used, for example, to enable U or V to learn about each other's capability for executing this protocol, see <a href="#ela-profile" class="auto internal xref">Appendix A.1</a>.
+Specifically, support for this protocol can be advertised by indicating support for EAD items defined in this document.<a href="#section-4.2-9" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="U-W">
@@ -1829,7 +1830,7 @@ Voucher_Info_Seq = [ ; used as a CBOR sequence, not array
               <p id="section-4.3.1-4.1.1">LOC_W is a CRI used by V to locate W, where CRI is defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-href-30#section-5.1" class="relref">Section 5.1</a> of [<a href="#I-D.ietf-core-href" class="cite xref">I-D.ietf-core-href</a>]</span>.<a href="#section-4.3.1-4.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4.3.1-4.2">
-              <p id="section-4.3.1-4.2.1">EK_CT is a field containing either an ephemeral Diffie-Hellman key or a KEM ciphertext, depending on the EDHOC key exchange algorithm of the selected cipher suite SS:<a href="#section-4.3.1-4.2.1" class="pilcrow">¶</a></p>
+              <p id="section-4.3.1-4.2.1">EK_CT is a field containing either an ephemeral Diffie-Hellman key or a KEM ciphertext, depending on the LAKE key exchange algorithm of the selected cipher suite SS:<a href="#section-4.3.1-4.2.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.3.1-4.2.2.1">
                   <p id="section-4.3.1-4.2.2.1.1">if the algorithm is based on Diffie-Hellman, the device generates an ephemeral Diffie-Hellman key pair, where the public part G_U is placed in the EK_CT field. The private part of G_U will be used to decrypt and verify the voucher, see <a href="#voucher" class="auto internal xref">Section 4.3.2</a> and <a href="#reuse" class="auto internal xref">Section 4.2</a>.<a href="#section-4.3.1-4.2.2.1.1" class="pilcrow">¶</a></p>
@@ -1849,7 +1850,7 @@ Voucher_Info_Seq = [ ; used as a CBOR sequence, not array
           </h4>
 <p id="section-4.3.2-1">If W generates a Voucher, as determined by the application, the external authorization data EAD_4 contains an EAD item with ead_label = -TBD2 and ead_value = Voucher.<a href="#section-4.3.2-1" class="pilcrow">¶</a></p>
 <p id="section-4.3.2-2">The voucher is an assertion to U that W has authorized V.
-It is encrypted using the EDHOC AEAD algorithm of the selected cipher suite SS specified in SUITES_I of EDHOC message_1.
+It is encrypted using the LAKE AEAD algorithm of the selected cipher suite SS specified in SUITES_I of LAKE message_1.
 It consists of the 'ciphertext' field of a COSE_Encrypt0 object <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span>, which is a byte string, as defined below.<a href="#section-4.3.2-2" class="pilcrow">¶</a></p>
 <div class="lang-cddl sourcecode" id="section-4.3.2-3">
 <pre>
@@ -1857,7 +1858,7 @@ Voucher = bstr
 </pre><a href="#section-4.3.2-3" class="pilcrow">¶</a>
 </div>
 <p id="section-4.3.2-4">Its corresponding plaintext value consists of an opaque field that can be used by W to convey information to U, such as a voucher scope.
-The authentication tag present in the ciphertext is also bound to the current EDHOC session, the identity of U, and the credential of V as described below.<a href="#section-4.3.2-4" class="pilcrow">¶</a></p>
+The authentication tag present in the ciphertext is also bound to the current LAKE session, the identity of U, and the credential of V as described below.<a href="#section-4.3.2-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.3.2-5.1">
               <p id="section-4.3.2-5.1.1">The encryption key K and nonce IV are derived as specified below.<a href="#section-4.3.2-5.1.1" class="pilcrow">¶</a></p>
@@ -1890,11 +1891,11 @@ external_aad = (
 <li class="normal" id="section-4.3.2-9.1">
               <p id="section-4.3.2-9.1.1">OPAQUE_INFO is an opaque field provided by the application.
 If present, it will contain application data that W may want to convey to U, e.g., a voucher scope.
-Note that OPAQUE_INFO is opaque when viewed as an information element in EDHOC.
+Note that OPAQUE_INFO is opaque when viewed as an information element in LAKE.
 It is opaque to V, while the application in U and W can read its contents.<a href="#section-4.3.2-9.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4.3.2-9.2">
-              <p id="section-4.3.2-9.2.1">H_12 is H(H(message_1), message_2), used to bind the voucher to the current EDHOC session. It is computed using the EDHOC hash algorithm of the selected cipher suite SS specified in SUITES_I of EDHOC message_1. H_12 is sent to W as part of the voucher request, see <a href="#voucher_request" class="auto internal xref">Section 4.5.1</a>.<a href="#section-4.3.2-9.2.1" class="pilcrow">¶</a></p>
+              <p id="section-4.3.2-9.2.1">H_12 is H(H(message_1), message_2), used to bind the voucher to the current LAKE session. It is computed using the LAKE hash algorithm of the selected cipher suite SS specified in SUITES_I of LAKE message_1. H_12 is sent to W as part of the voucher request, see <a href="#voucher_request" class="auto internal xref">Section 4.5.1</a>.<a href="#section-4.3.2-9.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4.3.2-9.3">
               <p id="section-4.3.2-9.3.1">ID_CRED_U is the identifier of CRED_U transmitted via the voucher request. It is a CBOR byte string whose value is the CBOR encoding of the ID_CRED_U map. This is the encoding of ID_CRED_U as used in context_3 or context_2 when U is the Initiator or the Responder, respectively (see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-5.4.2" class="relref">Section 5.4.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc9528#section-5.3.2" class="relref">Section 5.3.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>), i.e., the full CBOR map, including when the compact encoding of <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.5.3.2" class="relref">Section 3.5.3.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> is used in message_3 or message_2. Wrapping the map in a byte string lets V and W handle it as opaque bytes, so that W computes the same external_aad as U without decoding and re-encoding the map, which may not reproduce the encoding used by U (see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.5.3" class="relref">Section 3.5.3</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>). This follows the rationale for the COSE protected header in <span><a href="https://rfc-editor.org/rfc/rfc9052#section-3" class="relref">Section 3</a> of [<a href="#RFC9052" class="cite xref">RFC9052</a>]</span>.<a href="#section-4.3.2-9.3.1" class="pilcrow">¶</a></p>
@@ -1912,7 +1913,7 @@ It is opaque to V, while the application in U and W can read its contents.<a hre
               <p id="section-4.3.2-11.2.1">context  = h'' (the empty CBOR string)<a href="#section-4.3.2-11.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4.3.2-11.3">
-              <p id="section-4.3.2-11.3.1">length is length of the key of the EDHOC AEAD algorithm in bytes<a href="#section-4.3.2-11.3.1" class="pilcrow">¶</a></p>
+              <p id="section-4.3.2-11.3.1">length is length of the key of the LAKE AEAD algorithm in bytes<a href="#section-4.3.2-11.3.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 <p id="section-4.3.2-12">The derivation of IV = EDHOC_Expand(PRK, info, length) uses the following input to the info struct (see <a href="#reuse" class="auto internal xref">Section 4.2</a>):<a href="#section-4.3.2-12" class="pilcrow">¶</a></p>
@@ -1924,7 +1925,7 @@ It is opaque to V, while the application in U and W can read its contents.<a hre
               <p id="section-4.3.2-13.2.1">context = h''  (the empty CBOR string)<a href="#section-4.3.2-13.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4.3.2-13.3">
-              <p id="section-4.3.2-13.3.1">length is length of the nonce of the EDHOC AEAD algorithm in bytes<a href="#section-4.3.2-13.3.1" class="pilcrow">¶</a></p>
+              <p id="section-4.3.2-13.3.1">length is length of the nonce of the LAKE AEAD algorithm in bytes<a href="#section-4.3.2-13.3.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -1936,7 +1937,7 @@ It is opaque to V, while the application in U and W can read its contents.<a hre
         <h3 id="name-device-authenticator-u-v">
 <a href="#section-4.4" class="section-number selfRef">4.4. </a><a href="#name-device-authenticator-u-v" class="section-name selfRef">Device &lt;-&gt; Authenticator (U &lt;-&gt; V)</a>
         </h3>
-<p id="section-4.4-1">This section describes the processing in U and V, which includes the EDHOC protocol, see <a href="#fig-protocol" class="auto internal xref">Figure 3</a>. Normal EDHOC processing is omitted here.<a href="#section-4.4-1" class="pilcrow">¶</a></p>
+<p id="section-4.4-1">This section describes the processing in U and V, which includes the LAKE protocol, see <a href="#fig-protocol" class="auto internal xref">Figure 3</a>. Normal LAKE processing is omitted here.<a href="#section-4.4-1" class="pilcrow">¶</a></p>
 <div id="m1">
 <section id="section-4.4.1">
           <h4 id="name-message-1">
@@ -1947,9 +1948,9 @@ It is opaque to V, while the application in U and W can read its contents.<a hre
             <h5 id="name-processing-in-u">
 <a href="#section-4.4.1.1" class="section-number selfRef">4.4.1.1. </a><a href="#name-processing-in-u" class="section-name selfRef">Processing in U</a>
             </h5>
-<p id="section-4.4.1.1-1">U composes EDHOC message_1 using authentication method, identifiers, etc. according to an agreed application profile, see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.9" class="relref">Section 3.9</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.
+<p id="section-4.4.1.1-1">U composes LAKE message_1 using authentication method, identifiers, etc. according to an agreed application profile, see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.9" class="relref">Section 3.9</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.
 The selected cipher suite, in this document denoted SS, applies also to the interaction with W as detailed in <a href="#reuse" class="auto internal xref">Section 4.2</a>, in particular, with respect to the key exchange algorithm used between U and W.
-U sends EDHOC message_1 to V.<a href="#section-4.4.1.1-1" class="pilcrow">¶</a></p>
+U sends LAKE message_1 to V.<a href="#section-4.4.1.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="processing-in-v">
@@ -1957,8 +1958,8 @@ U sends EDHOC message_1 to V.<a href="#section-4.4.1.1-1" class="pilcrow">¶</a>
             <h5 id="name-processing-in-v">
 <a href="#section-4.4.1.2" class="section-number selfRef">4.4.1.2. </a><a href="#name-processing-in-v" class="section-name selfRef">Processing in V</a>
             </h5>
-<p id="section-4.4.1.2-1">V processes EDHOC message_1 as specified in <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.<a href="#section-4.4.1.2-1" class="pilcrow">¶</a></p>
-<p id="section-4.4.1.2-2">Note that as part of normal EDHOC processing, U and V negotiate a selected cipher suite SS, as specified in <span><a href="https://rfc-editor.org/rfc/rfc9528#section-6.3.1" class="relref">Section 6.3.1</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.<a href="#section-4.4.1.2-2" class="pilcrow">¶</a></p>
+<p id="section-4.4.1.2-1">V processes LAKE message_1 as specified in <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.<a href="#section-4.4.1.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.4.1.2-2">Note that as part of normal LAKE processing, U and V negotiate a selected cipher suite SS, as specified in <span><a href="https://rfc-editor.org/rfc/rfc9528#section-6.3.1" class="relref">Section 6.3.1</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.<a href="#section-4.4.1.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1973,7 +1974,7 @@ U sends EDHOC message_1 to V.<a href="#section-4.4.1.1-1" class="pilcrow">¶</a>
             <h5 id="name-processing-in-v-2">
 <a href="#section-4.4.2.1" class="section-number selfRef">4.4.2.1. </a><a href="#name-processing-in-v-2" class="section-name selfRef">Processing in V</a>
             </h5>
-<p id="section-4.4.2.1-1">V composes EDHOC message_2 as specified in <span><a href="https://rfc-editor.org/rfc/rfc9528#section-5.3.2" class="relref">Section 5.3.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.<a href="#section-4.4.2.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.4.2.1-1">V composes LAKE message_2 as specified in <span><a href="https://rfc-editor.org/rfc/rfc9528#section-5.3.2" class="relref">Section 5.3.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.<a href="#section-4.4.2.1-1" class="pilcrow">¶</a></p>
 <p id="section-4.4.2.1-2">The type of CRED_V may depend on the selected mechanism for the establishment of a secure channel between V and W, See <a href="#creds-table" class="auto internal xref">Table 1</a>.<a href="#section-4.4.2.1-2" class="pilcrow">¶</a></p>
 <p id="section-4.4.2.1-3">In case the network between U and V is constrained, it is recommended that CRED_V be a CWT Claims Set (CCS) <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>.
 The CCS contains the public authentication key of V encoded as a COSE_Key in the 'cnf' claim, see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.5.2" class="relref">Section 3.5.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.
@@ -1985,7 +1986,7 @@ ID_CRED_R contains the CWT Claims Set with 'kccs' as COSE header_map, see <span>
             <h5 id="name-processing-in-u-2">
 <a href="#section-4.4.2.2" class="section-number selfRef">4.4.2.2. </a><a href="#name-processing-in-u-2" class="section-name selfRef">Processing in U</a>
             </h5>
-<p id="section-4.4.2.2-1">U receives EDHOC message_2 from V and processes it as specified in <span><a href="https://rfc-editor.org/rfc/rfc9528#section-5.3.3" class="relref">Section 5.3.3</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.
+<p id="section-4.4.2.2-1">U receives LAKE message_2 from V and processes it as specified in <span><a href="https://rfc-editor.org/rfc/rfc9528#section-5.3.3" class="relref">Section 5.3.3</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.
 At this stage, V has proven possession of the private key corresponding to CRED_V, but U does not know whether V is authorized.
 If a Voucher is used, U learns this when it verifies the Voucher in message_4, see <a href="#m4" class="auto internal xref">Section 4.4.4</a>.<a href="#section-4.4.2.2-1" class="pilcrow">¶</a></p>
 </section>
@@ -2002,7 +2003,7 @@ If a Voucher is used, U learns this when it verifies the Voucher in message_4, s
             <h5 id="name-processing-in-u-3">
 <a href="#section-4.4.3.1" class="section-number selfRef">4.4.3.1. </a><a href="#name-processing-in-u-3" class="section-name selfRef">Processing in U</a>
             </h5>
-<p id="section-4.4.3.1-1">U prepares EDHOC message_3 with EAD item (-TBD1, Voucher_Info) included in EAD_3, where Voucher_Info is specified in <a href="#U-W" class="auto internal xref">Section 4.3</a>.
+<p id="section-4.4.3.1-1">U prepares LAKE message_3 with EAD item (-TBD1, Voucher_Info) included in EAD_3, where Voucher_Info is specified in <a href="#U-W" class="auto internal xref">Section 4.3</a>.
 The negative sign indicates that the EAD item is critical, see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.8" class="relref">Section 3.8</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.<a href="#section-4.4.3.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -2011,21 +2012,21 @@ The negative sign indicates that the EAD item is critical, see <span><a href="ht
             <h5 id="name-processing-in-v-3">
 <a href="#section-4.4.3.2" class="section-number selfRef">4.4.3.2. </a><a href="#name-processing-in-v-3" class="section-name selfRef">Processing in V</a>
             </h5>
-<p id="section-4.4.3.2-1">V receives EDHOC message_3 from U and processes it as specified in <span><a href="https://rfc-editor.org/rfc/rfc9528#section-5.4.3" class="relref">Section 5.4.3</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>, with the additional step of processing the EAD item in EAD_3.
-Since the EAD item is critical, if V does not recognize it or it contains information that V cannot process, then V MUST abort the EDHOC session, see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.8" class="relref">Section 3.8</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.
+<p id="section-4.4.3.2-1">V receives LAKE message_3 from U and processes it as specified in <span><a href="https://rfc-editor.org/rfc/rfc9528#section-5.4.3" class="relref">Section 5.4.3</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>, with the additional step of processing the EAD item in EAD_3.
+Since the EAD item is critical, if V does not recognize it or it contains information that V cannot process, then V MUST abort the LAKE session, see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.8" class="relref">Section 3.8</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.
 The ead_label = -TBD1 triggers the voucher request to W as described in <a href="#V-W" class="auto internal xref">Section 4.5</a>.
-The exchange between V and W needs to be completed successfully for the EDHOC session to be continued.
-That is, if V does not receive a valid Voucher Response from W, then V MUST abort the EDHOC session with U.<a href="#section-4.4.3.2-1" class="pilcrow">¶</a></p>
-<p id="section-4.4.3.2-2">As part of normal processing of EDHOC message_3, V must verify the credential of U.
+The exchange between V and W needs to be completed successfully for the LAKE session to be continued.
+That is, if V does not receive a valid Voucher Response from W, then V MUST abort the LAKE session with U.<a href="#section-4.4.3.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.4.3.2-2">As part of normal processing of LAKE message_3, V must verify the credential of U.
 It is up to the application to decide whether to verify the credential of U before or after the voucher request to W, see pre- and post-verification processing of EAD items in <span>[<a href="#I-D.ietf-lake-edhoc-impl-cons" class="cite xref">I-D.ietf-lake-edhoc-impl-cons</a>]</span>.<a href="#section-4.4.3.2-2" class="pilcrow">¶</a></p>
 <p id="section-4.4.3.2-3">In case V has access to a credential database, it MAY query it with ID_CRED_I to obtain a corresponding CRED_U and verify the identity of U before making the Voucher request to W.
-If the verification of CRED_U fails, the EDHOC session is aborted.
+If the verification of CRED_U fails, the LAKE session is aborted.
 In this scenario, the EAD item in EAD_3 is processed as a post-verification item <span>[<a href="#I-D.ietf-lake-edhoc-impl-cons" class="cite xref">I-D.ietf-lake-edhoc-impl-cons</a>]</span>.<a href="#section-4.4.3.2-3" class="pilcrow">¶</a></p>
 <p id="section-4.4.3.2-4">Alternatively, V MAY proceed and perform a voucher request and wait for a voucher response.
-If the response contains CRED_U, V then continues processing EDHOC message_3 where it verifies the credential of U.
-Even upon reception of a successful voucher response from W, if the verification of CRED_U fails, the EDHOC session is aborted.
+If the response contains CRED_U, V then continues processing LAKE message_3 where it verifies the credential of U.
+Even upon reception of a successful voucher response from W, if the verification of CRED_U fails, the LAKE session is aborted.
 In this scenario, the EAD item in EAD_3 is processed as a pre-verification item <span>[<a href="#I-D.ietf-lake-edhoc-impl-cons" class="cite xref">I-D.ietf-lake-edhoc-impl-cons</a>]</span>.<a href="#section-4.4.3.2-4" class="pilcrow">¶</a></p>
-<p id="section-4.4.3.2-5">In case V fails to obtain CRED_U, V MUST abort the EDHOC session with U.<a href="#section-4.4.3.2-5" class="pilcrow">¶</a></p>
+<p id="section-4.4.3.2-5">In case V fails to obtain CRED_U, V MUST abort the LAKE session with U.<a href="#section-4.4.3.2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2041,7 +2042,7 @@ In this scenario, the EAD item in EAD_3 is processed as a pre-verification item 
 <a href="#section-4.4.4.1" class="section-number selfRef">4.4.4.1. </a><a href="#name-processing-in-v-4" class="section-name selfRef">Processing in V</a>
             </h5>
 <p id="section-4.4.4.1-1">At this point, V has authenticated U and received a valid voucher response from W as described in <a href="#V-W" class="auto internal xref">Section 4.5</a>.<a href="#section-4.4.4.1-1" class="pilcrow">¶</a></p>
-<p id="section-4.4.4.1-2">V prepares EDHOC message_4 where, if the voucher response contains a voucher, V includes the critical EAD item (-TBD2, Voucher) in EAD_4, i.e., ead_label = -TBD2 and ead_value = Voucher, as specified in <a href="#voucher" class="auto internal xref">Section 4.3.2</a>.<a href="#section-4.4.4.1-2" class="pilcrow">¶</a></p>
+<p id="section-4.4.4.1-2">V prepares LAKE message_4 where, if the voucher response contains a voucher, V includes the critical EAD item (-TBD2, Voucher) in EAD_4, i.e., ead_label = -TBD2 and ead_value = Voucher, as specified in <a href="#voucher" class="auto internal xref">Section 4.3.2</a>.<a href="#section-4.4.4.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="processing-in-u-3">
@@ -2049,10 +2050,10 @@ In this scenario, the EAD item in EAD_3 is processed as a pre-verification item 
             <h5 id="name-processing-in-u-4">
 <a href="#section-4.4.4.2" class="section-number selfRef">4.4.4.2. </a><a href="#name-processing-in-u-4" class="section-name selfRef">Processing in U</a>
             </h5>
-<p id="section-4.4.4.2-1">U receives EDHOC message_4 from V and processes it as specified in <span><a href="https://rfc-editor.org/rfc/rfc9528#section-5.5.3" class="relref">Section 5.5.3</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>, with the additional step of processing EAD_4.<a href="#section-4.4.4.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.4.4.2-1">U receives LAKE message_4 from V and processes it as specified in <span><a href="https://rfc-editor.org/rfc/rfc9528#section-5.5.3" class="relref">Section 5.5.3</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>, with the additional step of processing EAD_4.<a href="#section-4.4.4.2-1" class="pilcrow">¶</a></p>
 <p id="section-4.4.4.2-2">If EAD_4 contains an EAD item with label = -TBD2, U MUST verify the Voucher using H_12, ID_CRED_U, CRED_V, and the keys derived as in <a href="#voucher" class="auto internal xref">Section 4.3.2</a>.
-If the verification fails then U MUST abort the EDHOC session.<a href="#section-4.4.4.2-2" class="pilcrow">¶</a></p>
-<p id="section-4.4.4.2-3">If U does not recognize the EAD item or the EAD item contains information that U cannot process, then U MUST abort the EDHOC session, see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.8" class="relref">Section 3.8</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.<a href="#section-4.4.4.2-3" class="pilcrow">¶</a></p>
+If the verification fails then U MUST abort the LAKE session.<a href="#section-4.4.4.2-2" class="pilcrow">¶</a></p>
+<p id="section-4.4.4.2-3">If U does not recognize the EAD item or the EAD item contains information that U cannot process, then U MUST abort the LAKE session, see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.8" class="relref">Section 3.8</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.<a href="#section-4.4.4.2-3" class="pilcrow">¶</a></p>
 <p id="section-4.4.4.2-4">If OPAQUE_INFO is present, it is made available to the application.<a href="#section-4.4.4.2-4" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -2065,7 +2066,7 @@ If the verification fails then U MUST abort the EDHOC session.<a href="#section-
         <h3 id="name-authenticator-enrollment-se">
 <a href="#section-4.5" class="section-number selfRef">4.5. </a><a href="#name-authenticator-enrollment-se" class="section-name selfRef">Authenticator &lt;-&gt; Enrollment Server (V &lt;-&gt; W)</a>
         </h3>
-<p id="section-4.5-1">It is assumed that V and W have set up a secure connection, W has accessed the authentication credential CRED_V to be used in the EDHOC session between V and U, and that W has verified that V is in possession of the private key corresponding to CRED_V, see <a href="#domain-auth" class="auto internal xref">Section 3.2</a> and <a href="#authz-server" class="auto internal xref">Section 3.3</a>.
+<p id="section-4.5-1">It is assumed that V and W have set up a secure connection, W has accessed the authentication credential CRED_V to be used in the LAKE session between V and U, and that W has verified that V is in possession of the private key corresponding to CRED_V, see <a href="#domain-auth" class="auto internal xref">Section 3.2</a> and <a href="#authz-server" class="auto internal xref">Section 3.3</a>.
 V and W run the Voucher Request/Response protocol over the secure connection.<a href="#section-4.5-1" class="pilcrow">¶</a></p>
 <div id="voucher_request">
 <section id="section-4.5.1">
@@ -2093,7 +2094,7 @@ Voucher_Request = [
 <p id="section-4.5.1.1-3">where<a href="#section-4.5.1.1-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.5.1.1-4.1">
-                <p id="section-4.5.1.1-4.1.1">SS is the selected cipher suite used in the EDHOC session between U and V.<a href="#section-4.5.1.1-4.1.1" class="pilcrow">¶</a></p>
+                <p id="section-4.5.1.1-4.1.1">SS is the selected cipher suite used in the LAKE session between U and V.<a href="#section-4.5.1.1-4.1.1" class="pilcrow">¶</a></p>
 </li>
               <li class="normal" id="section-4.5.1.1-4.2">
                 <p id="section-4.5.1.1-4.2.1">EK_CT is either an ephemeral DH public key or a KEM ciphertext set by U, as defined in <a href="#U-W" class="auto internal xref">Section 4.3</a>.<a href="#section-4.5.1.1-4.2.1" class="pilcrow">¶</a></p>
@@ -2102,7 +2103,7 @@ Voucher_Request = [
                 <p id="section-4.5.1.1-4.3.1">H_12 corresponds to H(H(message_1), message_2). It is computed as defined in <a href="#voucher" class="auto internal xref">Section 4.3.2</a>.<a href="#section-4.5.1.1-4.3.1" class="pilcrow">¶</a></p>
 </li>
               <li class="normal" id="section-4.5.1.1-4.4">
-                <p id="section-4.5.1.1-4.4.1">ID_CRED_U is an identifier of CRED_U and is used as the identity of U during ELA execution, see <a href="#device" class="auto internal xref">Section 3.1</a>. It is encoded as in <a href="#voucher" class="auto internal xref">Section 4.3.2</a>.<a href="#section-4.5.1.1-4.4.1" class="pilcrow">¶</a></p>
+                <p id="section-4.5.1.1-4.4.1">ID_CRED_U is an identifier of CRED_U and is used as the identity of U during protocol execution, see <a href="#device" class="auto internal xref">Section 3.1</a>. It is encoded as in <a href="#voucher" class="auto internal xref">Section 4.3.2</a>.<a href="#section-4.5.1.1-4.4.1" class="pilcrow">¶</a></p>
 </li>
               <li class="normal" id="section-4.5.1.1-4.5">
                 <p id="section-4.5.1.1-4.5.1">Fetch_CRED_U is a flag indicating whether W should try to retrieve and return the credential CRED_U corresponding to ID_CRED_U.<a href="#section-4.5.1.1-4.5.1" class="pilcrow">¶</a></p>
@@ -2134,7 +2135,7 @@ W extracts from Voucher_Request:<a href="#section-4.5.1.2-1" class="pilcrow">¶<
                 <p id="section-4.5.1.2-2.5.1">Fetch_CRED_U - flag indicating whether V requests W to return CRED_U.<a href="#section-4.5.1.2-2.5.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
-<p id="section-4.5.1.2-3">W verifies that it supports the cipher suite SS, and uses the corresponding EDHOC Key Exchange Algorithm to determine whether EK_CT contains an ephemeral Diffie-Hellman public key or a KEM ciphertext.<a href="#section-4.5.1.2-3" class="pilcrow">¶</a></p>
+<p id="section-4.5.1.2-3">W verifies that it supports the cipher suite SS, and uses the corresponding LAKE Key Exchange Algorithm to determine whether EK_CT contains an ephemeral Diffie-Hellman public key or a KEM ciphertext.<a href="#section-4.5.1.2-3" class="pilcrow">¶</a></p>
 <p id="section-4.5.1.2-4">W uses H_12 as a session identifier, and associates it with the device identity ID_CRED_U.
 Note that EK_CT is unique, as the ephemeral key or the ciphertext must not be reused, therefore H_12 is expected to be unique.<a href="#section-4.5.1.2-4" class="pilcrow">¶</a></p>
 <p id="section-4.5.1.2-5">If processing fails up until this point, the protocol SHALL be aborted with an error code signaling a generic issue with the request, see <a href="#rest-voucher-request" class="auto internal xref">Section 5.4.1</a>.<a href="#section-4.5.1.2-5" class="pilcrow">¶</a></p>
@@ -2179,7 +2180,7 @@ Voucher_Response = {
                 <p id="section-4.5.2.1-5.2.1">CRED_U, with label 2, is the credential of U corresponding to ID_CRED_U passed in the voucher request. CRED_U is included only if Fetch_CRED_U was set in the voucher request and W successfully retrieved the credential.<a href="#section-4.5.2.1-5.2.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
-<p id="section-4.5.2.1-6">The map labels are taken from the "ELA Voucher Response Parameters" registry, see <a href="#iana-vres" class="auto internal xref">Section 7.4</a>.
+<p id="section-4.5.2.1-6">The map labels are taken from the "Voucher Response Parameters" registry, see <a href="#iana-vres" class="auto internal xref">Section 7.4</a>.
 Since both parameters are optional, the use of labels allows V to determine which of them is present in the Voucher_Response.
 The labels also allow extending the Voucher_Response with additional parameters.<a href="#section-4.5.2.1-6" class="pilcrow">¶</a></p>
 <p id="section-4.5.2.1-7">W signals the successful processing of Voucher_Request via a status code in the REST interface, as defined in <a href="#rest-voucher-request" class="auto internal xref">Section 5.4.1</a>.<a href="#section-4.5.2.1-7" class="pilcrow">¶</a></p>
@@ -2193,7 +2194,7 @@ The labels also allow extending the Voucher_Response with additional parameters.
 <p id="section-4.5.2.2-1">V receives the voucher response from W over the secure connection.
 V parses Voucher_Response and extracts the Voucher and CRED_U, if present.
 V MUST ignore any parameter with a label that it does not recognize.
-If the voucher response is successfully received from W, then V responds to U with EDHOC message_4 as described in <a href="#V_4" class="auto internal xref">Section 4.4.4.1</a>.<a href="#section-4.5.2.2-1" class="pilcrow">¶</a></p>
+If the voucher response is successfully received from W, then V responds to U with LAKE message_4 as described in <a href="#V_4" class="auto internal xref">Section 4.4.4.1</a>.<a href="#section-4.5.2.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2205,14 +2206,14 @@ If the voucher response is successfully received from W, then V responds to U wi
         <h3 id="name-error-handling">
 <a href="#section-4.6" class="section-number selfRef">4.6. </a><a href="#name-error-handling" class="section-name selfRef">Error Handling</a>
         </h3>
-<p id="section-4.6-1">This section specifies a new EDHOC error code and how it is used in ELA.<a href="#section-4.6-1" class="pilcrow">¶</a></p>
-<div id="edhoc-error-access-denied">
+<p id="section-4.6-1">This section specifies a new LAKE error code and how it is used by this protocol.<a href="#section-4.6-1" class="pilcrow">¶</a></p>
+<div id="lake-error-access-denied">
 <section id="section-4.6.1">
-          <h4 id="name-edhoc-error-access-denied">
-<a href="#section-4.6.1" class="section-number selfRef">4.6.1. </a><a href="#name-edhoc-error-access-denied" class="section-name selfRef">EDHOC Error "Access denied"</a>
+          <h4 id="name-lake-error-access-denied">
+<a href="#section-4.6.1" class="section-number selfRef">4.6.1. </a><a href="#name-lake-error-access-denied" class="section-name selfRef">LAKE Error "Access denied"</a>
           </h4>
-<p id="section-4.6.1-1">This section specifies the new EDHOC error "Access denied", see <a href="#fig-error-codes" class="auto internal xref">Figure 4</a>.<a href="#section-4.6.1-1" class="pilcrow">¶</a></p>
-<span id="name-edhoc-error-code-and-error-"></span><div id="fig-error-codes">
+<p id="section-4.6.1-1">This section specifies the new LAKE error "Access denied", see <a href="#fig-error-codes" class="auto internal xref">Figure 4</a>.<a href="#section-4.6.1-1" class="pilcrow">¶</a></p>
+<span id="name-lake-error-code-and-error-i"></span><div id="fig-error-codes">
 <figure id="figure-4">
             <div id="section-4.6.1-2.1">
               <div class="alignLeft art-svg artwork" id="section-4.6.1-2.1.1">
@@ -2239,10 +2240,10 @@ If the voucher response is successfully received from W, then V responds to U wi
 </div>
 </div>
 <figcaption><a href="#figure-4" class="selfRef">Figure 4</a>:
-<a href="#name-edhoc-error-code-and-error-" class="selfRef">EDHOC error code and error information for ‘Access denied’.</a>
+<a href="#name-lake-error-code-and-error-i" class="selfRef">LAKE error code and error information for ‘Access denied’.</a>
             </figcaption></figure>
 </div>
-<p id="section-4.6.1-3">Error code TBD3 is used to indicate to the receiver that access control has been applied and the sender has aborted the EDHOC session.
+<p id="section-4.6.1-3">Error code TBD3 is used to indicate to the receiver that access control has been applied and the sender has aborted the LAKE session.
 The ERR_INFO field is of type error_content, which is a CBOR array consisting of an integer and an optional byte string.<a href="#section-4.6.1-3" class="pilcrow">¶</a></p>
 <div class="lang-cddl sourcecode" id="section-4.6.1-4">
 <pre>
@@ -2305,15 +2306,15 @@ error_content = [
           <h4 id="name-error-handling-in-w-v-and-u">
 <a href="#section-4.6.2" class="section-number selfRef">4.6.2. </a><a href="#name-error-handling-in-w-v-and-u" class="section-name selfRef">Error handling in W, V, and U</a>
           </h4>
-<p id="section-4.6.2-1">ELA uses the EDHOC Error "Access denied" in the following way:<a href="#section-4.6.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.6.2-1">This protocol uses the LAKE Error "Access denied" in the following way:<a href="#section-4.6.2-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.6.2-2.1">
               <p id="section-4.6.2-2.1.1">W generates error_content and transfers it to V via the secure connection.
-If REJECT_TYPE is 1, then REJECT_INFO is encrypted from W to U using the EDHOC AEAD algorithm.
+If REJECT_TYPE is 1, then REJECT_INFO is encrypted from W to U using the LAKE AEAD algorithm.
 W signals the error via an appropriate status code in the REST interface, as defined in <a href="#rest-voucher-request" class="auto internal xref">Section 5.4.1</a>.<a href="#section-4.6.2-2.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4.6.2-2.2">
-              <p id="section-4.6.2-2.2.1">V receives error_content, prepares an "Access denied" EDHOC error message, and sends it to U.<a href="#section-4.6.2-2.2.1" class="pilcrow">¶</a></p>
+              <p id="section-4.6.2-2.2.1">V receives error_content, prepares an "Access denied" LAKE error message, and sends it to U.<a href="#section-4.6.2-2.2.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4.6.2-2.3">
               <p id="section-4.6.2-2.3.1">U receives the error message and extracts the error_content.
@@ -2342,7 +2343,7 @@ external_aad = (
 It may contain, for example, a list of suggested Vs through which U should join instead.<a href="#section-4.6.2-7.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4.6.2-7.2">
-              <p id="section-4.6.2-7.2.1">H_12 is the hash of EDHOC message_1 and message_2, obtained from the associated voucher request, see <a href="#voucher_request" class="auto internal xref">Section 4.5.1</a>.<a href="#section-4.6.2-7.2.1" class="pilcrow">¶</a></p>
+              <p id="section-4.6.2-7.2.1">H_12 is the hash of LAKE message_1 and message_2, obtained from the associated voucher request, see <a href="#voucher_request" class="auto internal xref">Section 4.5.1</a>.<a href="#section-4.6.2-7.2.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -2354,18 +2355,18 @@ It may contain, for example, a list of suggested Vs through which U should join 
         <h3 id="name-reverse-flow-with-u-as-resp">
 <a href="#section-4.7" class="section-number selfRef">4.7. </a><a href="#name-reverse-flow-with-u-as-resp" class="section-name selfRef">Reverse flow with U as Responder</a>
         </h3>
-<p id="section-4.7-1">This section presents a protocol variant in which U is the EDHOC Responder.
+<p id="section-4.7-1">This section presents a protocol variant in which U is the LAKE Responder.
 This may allow optimizations in certain constrained network technologies.
 For example, one use case is having V broadcast message_1, to which U responds with a message_2 whose EAD_2 field contains Voucher_Info.<a href="#section-4.7-1" class="pilcrow">¶</a></p>
-<p id="section-4.7-2">Note that this is different from the EDHOC reverse message flow defined in <span><a href="https://rfc-editor.org/rfc/rfc9528#appendix-A.2.2" class="relref">Appendix A.2.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>, since no assumption is made about whether U or V is a CoAP server <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>.<a href="#section-4.7-2" class="pilcrow">¶</a></p>
+<p id="section-4.7-2">Note that this is different from the LAKE reverse message flow defined in <span><a href="https://rfc-editor.org/rfc/rfc9528#appendix-A.2.2" class="relref">Appendix A.2.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>, since no assumption is made about whether U or V is a CoAP server <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>.<a href="#section-4.7-2" class="pilcrow">¶</a></p>
 <div id="_u-initiator">
 <section id="section-4.7.1">
           <h4 id="name-baseline-u-is-the-initiator">
 <a href="#section-4.7.1" class="section-number selfRef">4.7.1. </a><a href="#name-baseline-u-is-the-initiator" class="section-name selfRef">Baseline: U is the Initiator</a>
           </h4>
 <p id="section-4.7.1-1">For clarity, the regular flow with U as Initiator, as described in <a href="#protocol-overview" class="auto internal xref">Section 4.1</a> and <a href="#U-V" class="auto internal xref">Section 4.4</a>, is presented first.
-Note that Voucher_Info and Voucher are carried in EDHOC message_3 and message_4, respectively.<a href="#section-4.7.1-1" class="pilcrow">¶</a></p>
-<span id="name-in-ela-regular-flow-u-is-th"></span><div id="fig-u-initiator">
+Note that Voucher_Info and Voucher are carried in LAKE message_3 and message_4, respectively.<a href="#section-4.7.1-1" class="pilcrow">¶</a></p>
+<span id="name-in-the-regular-flow-u-is-th"></span><div id="fig-u-initiator">
 <figure id="figure-6">
             <div id="section-4.7.1-2.1">
               <div class="alignCenter art-svg artwork" id="section-4.7.1-2.1.1">
@@ -2398,11 +2399,11 @@ Note that Voucher_Info and Voucher are carried in EDHOC message_3 and message_4,
                     <text x="312" y="52">V</text>
                     <text x="56" y="68">Initiator</text>
                     <text x="312" y="68">Responder</text>
-                    <text x="136" y="116">EDHOC</text>
+                    <text x="140" y="116">LAKE</text>
                     <text x="200" y="116">message_1</text>
-                    <text x="136" y="164">EDHOC</text>
+                    <text x="140" y="164">LAKE</text>
                     <text x="200" y="164">message_2</text>
-                    <text x="136" y="212">EDHOC</text>
+                    <text x="140" y="212">LAKE</text>
                     <text x="200" y="212">message_3</text>
                     <text x="560" y="212">W</text>
                     <text x="88" y="244">EAD_3</text>
@@ -2418,7 +2419,7 @@ Note that Voucher_Info and Voucher are carried in EDHOC message_3 and message_4,
                     <text x="436" y="340">VRES</text>
                     <text x="404" y="372">(?Voucher,</text>
                     <text x="484" y="372">?CRED_U)</text>
-                    <text x="136" y="404">EDHOC</text>
+                    <text x="140" y="404">LAKE</text>
                     <text x="200" y="404">message_4</text>
                     <text x="108" y="436">?EAD_4</text>
                     <text x="144" y="436">=</text>
@@ -2429,10 +2430,10 @@ Note that Voucher_Info and Voucher are carried in EDHOC message_3 and message_4,
 </div>
 </div>
 <figcaption><a href="#figure-6" class="selfRef">Figure 6</a>:
-<a href="#name-in-ela-regular-flow-u-is-th" class="selfRef">In ELA regular flow, U is the EDHOC Initiator.</a>
+<a href="#name-in-the-regular-flow-u-is-th" class="selfRef">In the regular flow, U is the LAKE Initiator.</a>
             </figcaption></figure>
 </div>
-<p id="section-4.7.1-3">In the ELA regular flow, once message_4 processing is finalized (including processing of EAD_4), both U and V are authorized to interact.<a href="#section-4.7.1-3" class="pilcrow">¶</a></p>
+<p id="section-4.7.1-3">In the regular flow, once message_4 processing is finalized (including processing of EAD_4), both U and V are authorized to interact.<a href="#section-4.7.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="_u-responder">
@@ -2440,13 +2441,13 @@ Note that Voucher_Info and Voucher are carried in EDHOC message_3 and message_4,
           <h4 id="name-u-is-the-responder">
 <a href="#section-4.7.2" class="section-number selfRef">4.7.2. </a><a href="#name-u-is-the-responder" class="section-name selfRef">U is the Responder</a>
           </h4>
-<p id="section-4.7.2-1">ELA also works with U as the EDHOC Responder, a setup referred to as the "ELA reverse flow", as shown in <a href="#fig-u-responder" class="auto internal xref">Figure 7</a>.<a href="#section-4.7.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.7.2-1">The protocol also works with U as the LAKE Responder, a setup referred to as the "reverse flow", as shown in <a href="#fig-u-responder" class="auto internal xref">Figure 7</a>.<a href="#section-4.7.2-1" class="pilcrow">¶</a></p>
 <p id="section-4.7.2-2">This variant is presented as a set of changes to the regular protocol flow.
-That is, this section only describes the differences in processing, when compared to the ELA regular flow.<a href="#section-4.7.2-2" class="pilcrow">¶</a></p>
-<p id="section-4.7.2-3">Here is a summary of the changes needed in the ELA reverse flow:<a href="#section-4.7.2-3" class="pilcrow">¶</a></p>
+That is, this section only describes the differences in processing, when compared to the regular flow.<a href="#section-4.7.2-2" class="pilcrow">¶</a></p>
+<p id="section-4.7.2-3">Here is a summary of the changes needed in the reverse flow:<a href="#section-4.7.2-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.7.2-4.1">
-              <p id="section-4.7.2-4.1.1">Voucher_Info and Voucher are transported in EDHOC message_2 and message_3, respectively (instead of message_3 and message_4).<a href="#section-4.7.2-4.1.1" class="pilcrow">¶</a></p>
+              <p id="section-4.7.2-4.1.1">Voucher_Info and Voucher are transported in LAKE message_2 and message_3, respectively (instead of message_3 and message_4).<a href="#section-4.7.2-4.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4.7.2-4.2">
               <p id="section-4.7.2-4.2.1">The EAD_2 and EAD_3 fields carry critical EAD items identified with labels -TBD1 and -TBD2, respectively.<a href="#section-4.7.2-4.2.1" class="pilcrow">¶</a></p>
@@ -2464,7 +2465,7 @@ That is, this section only describes the differences in processing, when compare
               <p id="section-4.7.2-4.6.1">ID_CRED_U is ID_CRED_R (instead of ID_CRED_I).<a href="#section-4.7.2-4.6.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
-<span id="name-ela-when-u-is-the-edhoc-res"></span><div id="fig-u-responder">
+<span id="name-reverse-flow-where-u-is-the"></span><div id="fig-u-responder">
 <figure id="figure-7">
             <div id="section-4.7.2-5.1">
               <div class="alignCenter art-svg artwork" id="section-4.7.2-5.1.1">
@@ -2513,9 +2514,9 @@ That is, this section only describes the differences in processing, when compare
                     <text x="272" y="132">-</text>
                     <text x="288" y="132">-</text>
                     <text x="304" y="132">&gt;</text>
-                    <text x="136" y="164">EDHOC</text>
+                    <text x="140" y="164">LAKE</text>
                     <text x="200" y="164">message_1</text>
-                    <text x="136" y="212">EDHOC</text>
+                    <text x="140" y="212">LAKE</text>
                     <text x="200" y="212">message_2</text>
                     <text x="560" y="212">W</text>
                     <text x="88" y="244">EAD_2</text>
@@ -2531,7 +2532,7 @@ That is, this section only describes the differences in processing, when compare
                     <text x="436" y="340">VRES</text>
                     <text x="404" y="372">(?Voucher,</text>
                     <text x="484" y="372">?CRED_U)</text>
-                    <text x="120" y="404">EDHOC</text>
+                    <text x="124" y="404">LAKE</text>
                     <text x="184" y="404">message_3</text>
                     <text x="108" y="436">?EAD_3</text>
                     <text x="144" y="436">=</text>
@@ -2542,10 +2543,10 @@ That is, this section only describes the differences in processing, when compare
 </div>
 </div>
 <figcaption><a href="#figure-7" class="selfRef">Figure 7</a>:
-<a href="#name-ela-when-u-is-the-edhoc-res" class="selfRef">ELA when U is the EDHOC Responder.</a>
+<a href="#name-reverse-flow-where-u-is-the" class="selfRef">Reverse flow, where U is the LAKE Responder.</a>
             </figcaption></figure>
 </div>
-<p id="section-4.7.2-6">The following sections detail how the processing of ELA reverse flow changes in each of the three security sessions (U-W, U-V, V-W), when compared to the baseline ELA regular flow described in sections <a href="#protocol-overview" class="auto internal xref">Section 4.1</a> to <a href="#err-handling" class="auto internal xref">Section 4.6</a>.<a href="#section-4.7.2-6" class="pilcrow">¶</a></p>
+<p id="section-4.7.2-6">The following sections detail how the processing of the reverse flow changes in each of the three security sessions (U-W, U-V, V-W), when compared to the baseline regular flow described in sections <a href="#protocol-overview" class="auto internal xref">Section 4.1</a> to <a href="#err-handling" class="auto internal xref">Section 4.6</a>.<a href="#section-4.7.2-6" class="pilcrow">¶</a></p>
 <div id="reverse-u-w">
 <section id="section-4.7.2.1">
             <h5 id="name-reverse-u-w">
@@ -2614,7 +2615,7 @@ That is, this section only describes the differences in processing, when compare
                 <p id="section-4.7.2.2-7.3.1">U processes message_3 and the EAD item in EAD_3.<a href="#section-4.7.2.2-7.3.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
-<p id="section-4.7.2.2-8">The ELA reverse flow does not require sending a final EDHOC message_4.<a href="#section-4.7.2.2-8" class="pilcrow">¶</a></p>
+<p id="section-4.7.2.2-8">The reverse flow does not require sending a final LAKE message_4.<a href="#section-4.7.2.2-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="reverse-v-w">
@@ -2646,9 +2647,9 @@ That is, this section only describes the differences in processing, when compare
           <h4 id="name-interoperability-considerat">
 <a href="#section-4.7.3" class="section-number selfRef">4.7.3. </a><a href="#name-interoperability-considerat" class="section-name selfRef">Interoperability considerations</a>
           </h4>
-<p id="section-4.7.3-1">A Device (U) MUST implement one of the ELA flows, and it MAY choose to implement both.<a href="#section-4.7.3-1" class="pilcrow">¶</a></p>
+<p id="section-4.7.3-1">A Device (U) MUST implement one of the two flows, and it MAY choose to implement both.<a href="#section-4.7.3-1" class="pilcrow">¶</a></p>
 <p id="section-4.7.3-2">V MUST support both regular and reverse flows.<a href="#section-4.7.3-2" class="pilcrow">¶</a></p>
-<p id="section-4.7.3-3">From the point of view of W, there is no difference whether U and V run as EDHOC Initiator or Responder.<a href="#section-4.7.3-3" class="pilcrow">¶</a></p>
+<p id="section-4.7.3-3">From the point of view of W, there is no difference whether U and V run as LAKE Initiator or Responder.<a href="#section-4.7.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="security-implications">
@@ -2656,7 +2657,7 @@ That is, this section only describes the differences in processing, when compare
           <h4 id="name-security-implications">
 <a href="#section-4.7.4" class="section-number selfRef">4.7.4. </a><a href="#name-security-implications" class="section-name selfRef">Security implications</a>
           </h4>
-<p id="section-4.7.4-1">Voucher_Info and Voucher inherit the protection of the EDHOC messages that carry them: message_2 and message_3 in the reverse flow, message_3 and message_4 in the regular flow.
+<p id="section-4.7.4-1">Voucher_Info and Voucher inherit the protection of the LAKE messages that carry them: message_2 and message_3 in the reverse flow, message_3 and message_4 in the regular flow.
 In the reverse flow, Voucher_Info is sent in EAD_2, which is encrypted, but the encryption only provides confidentiality against passive attacks, see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-9.1" class="relref">Section 9.1</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>.
 In the regular flow, Voucher_Info is sent in EAD_3, which is only readable by the holder of the private key corresponding to CRED_V.
 However, since there is no previous relation between U and V (see <a href="#domain-auth" class="auto internal xref">Section 3.2</a>), U does not know whether V is authorized until it verifies the Voucher.
@@ -2684,8 +2685,8 @@ V SHOULD access the resources exposed by W through the protocol indicated by the
 <p id="section-5.1-1">In case the scheme indicates "https", V MUST perform a TLS handshake with W and access the resources defined in <a href="#uris" class="auto internal xref">Section 5.4</a> using HTTP.
 If the authentication credential CRED_V can be used in a TLS handshake, e.g., it is an X.509 certificate of a signature public key, then V SHOULD use it to authenticate to W as a client.
 If V does not do so (e.g., the format of CRED_V cannot be used in TLS, or the public key of CRED_V is a static key to use for key exchange), then V first performs a TLS handshake with W, potentially using an alternative, compatible authentication credential to authenticate to W.
-V MUST then perform an EDHOC session over the established TLS connection with W, using CRED_V as its authentication credential and thus proving to W the possession of the private key corresponding to CRED_V.
-Performing the EDHOC session is REQUIRED only if V did not authenticate with CRED_V in the TLS handshake with W.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+V MUST then perform a LAKE session over the established TLS connection with W, using CRED_V as its authentication credential and thus proving to W the possession of the private key corresponding to CRED_V.
+Performing the LAKE session is REQUIRED only if V did not authenticate with CRED_V in the TLS handshake with W.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
 <p id="section-5.1-2">The relationship between V and W is long-lived.  HTTP/1.1 and higher support persistent connections and SHOULD be used in order to reduce overhead if a flood of new devices need to be onboarded.  Support for TLS session resumptions tickets <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>], <a href="https://rfc-editor.org/rfc/rfc9846#section-2.2" class="relref">Section 2.2</a></span> is appropriate for longer term associations.
 While a policy for renewal of the TLS connection should be applied, it is out of the scope of this document.<a href="#section-5.1-2" class="pilcrow">¶</a></p>
 </section>
@@ -2696,7 +2697,7 @@ While a policy for renewal of the TLS connection should be applied, it is out of
 <a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-scheme-coaps" class="section-name selfRef">Scheme "coaps"</a>
         </h3>
 <p id="section-5.2-1">In case the scheme indicates "coaps", V MUST perform a DTLS handshake <span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span> with W and access the resources defined in <a href="#uris" class="auto internal xref">Section 5.4</a> using CoAP.
-The normative requirements in <a href="#scheme-https" class="auto internal xref">Section 5.1</a> on performing the DTLS handshake and EDHOC session remain the same, except that TLS is replaced with DTLS.
+The normative requirements in <a href="#scheme-https" class="auto internal xref">Section 5.1</a> on performing the DTLS handshake and LAKE session remain the same, except that TLS is replaced with DTLS.
 As in <a href="#scheme-https" class="auto internal xref">Section 5.1</a>, it is RECOMMENDED to allow reuse of the DTLS session.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -2705,9 +2706,9 @@ As in <a href="#scheme-https" class="auto internal xref">Section 5.1</a>, it is 
         <h3 id="name-schemes-coap-and-coaptcp">
 <a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-schemes-coap-and-coaptcp" class="section-name selfRef">Schemes "coap" and "coap+tcp"</a>
         </h3>
-<p id="section-5.3-1">In case the scheme indicates "coap" or "coap+tcp" <span>[<a href="#RFC8323" class="cite xref">RFC8323</a>]</span>, V MUST perform an EDHOC session with W, as specified in <span><a href="https://rfc-editor.org/rfc/rfc9528#appendix-A" class="relref">Appendix A</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> and access the resources defined in <a href="#uris" class="auto internal xref">Section 5.4</a> using OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> and CoAP.
-The authentication credential used by V in this EDHOC session MUST be CRED_V.
-As in <a href="#scheme-https" class="auto internal xref">Section 5.1</a>, it is RECOMMENDED to allow reuse of the EDHOC session.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.3-1">In case the scheme indicates "coap" or "coap+tcp" <span>[<a href="#RFC8323" class="cite xref">RFC8323</a>]</span>, V MUST perform a LAKE session with W, as specified in <span><a href="https://rfc-editor.org/rfc/rfc9528#appendix-A" class="relref">Appendix A</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> and access the resources defined in <a href="#uris" class="auto internal xref">Section 5.4</a> using OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> and CoAP.
+The authentication credential used by V in this LAKE session MUST be CRED_V.
+As in <a href="#scheme-https" class="auto internal xref">Section 5.1</a>, it is RECOMMENDED to allow reuse of the LAKE session.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="uris">
@@ -2729,7 +2730,7 @@ A valid URI in case of HTTP thus begins with<a href="#section-5.4-1" class="pilc
             <p id="section-5.4-4.1.1">"coaps://example.com/.well-known/lake-authz"<a href="#section-5.4-4.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-5.4-5">In case of EDHOC and OSCORE:<a href="#section-5.4-5" class="pilcrow">¶</a></p>
+<p id="section-5.4-5">In case of LAKE and OSCORE:<a href="#section-5.4-5" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-5.4-6.1">
             <p id="section-5.4-6.1.1">"coap://example.com/.well-known/lake-authz"<a href="#section-5.4-6.1.1" class="pilcrow">¶</a></p>
@@ -2788,23 +2789,23 @@ A valid URI in case of HTTP thus begins with<a href="#section-5.4-1" class="pilc
       <h2 id="name-security-considerations">
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-6-1">This specification builds on and reuses many of the security constructions of EDHOC, e.g., shared secret calculation and key derivation.
-The security considerations of EDHOC <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> apply with modifications discussed here.
-These considerations apply to the ELA regular flow.
-For considerations about the ELA reverse flow, see <a href="#reverse-u-responder" class="auto internal xref">Section 4.7</a>.<a href="#section-6-1" class="pilcrow">¶</a></p>
-<p id="section-6-2">The Voucher_Info and Voucher structs are sent over authenticated channels that are confidentiality and integrity protected between U and V, i.e., in EDHOC fields EAD_3 and EAD_4.
-While ELA reuses several components of EDHOC, it does not reuse keys from EDHOC (such as the ephemeral key G_X when using DH) to protect the fields Voucher_Info and Voucher.
+<p id="section-6-1">This specification builds on and reuses many of the security constructions of LAKE, e.g., shared secret calculation and key derivation.
+The security considerations of LAKE <span>[<a href="#RFC9528" class="cite xref">RFC9528</a>]</span> apply with modifications discussed here.
+These considerations apply to the regular flow.
+For considerations about the reverse flow, see <a href="#reverse-u-responder" class="auto internal xref">Section 4.7</a>.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-2">The Voucher_Info and Voucher structs are sent over authenticated channels that are confidentiality and integrity protected between U and V, i.e., in LAKE fields EAD_3 and EAD_4.
+While the protocol reuses several components of LAKE, it does not reuse keys from LAKE (such as the ephemeral key G_X when using DH) to protect the fields Voucher_Info and Voucher.
 Reuse of G_X is avoided since ephemeral keys are expected to be used only once.
-Similarly, when the EDHOC key exchange algorithm is a KEM, a fresh encapsulation is performed for each session.<a href="#section-6-2" class="pilcrow">¶</a></p>
-<p id="section-6-3">ELA is compatible with the currently standardized Diffie-Hellman shared secret derivation of EDHOC.
-Considering cryptographic recommendations by government agencies and the industry, ELA is also compatible with post-quantum cryptography primitives for deriving a shared secret, namely via the EK_CT field which can contain a KEM ciphertext according to the selected cipher suite.
-Post-quantum KEMs that could be used in EDHOC are currently under standardization in COSE <span>[<a href="#I-D.ietf-jose-pqc-kem" class="cite xref">I-D.ietf-jose-pqc-kem</a>]</span>.<a href="#section-6-3" class="pilcrow">¶</a></p>
-<p id="section-6-4">EDHOC provides identity protection of the Initiator, here the device.
-In ELA, the device U shares its identity with an authenticated V, albeit before knowing (via the Voucher received from W) whether U is authorized to interact with V.<a href="#section-6-4" class="pilcrow">¶</a></p>
+Similarly, when the LAKE key exchange algorithm is a KEM, a fresh encapsulation is performed for each session.<a href="#section-6-2" class="pilcrow">¶</a></p>
+<p id="section-6-3">The protocol is compatible with the currently standardized Diffie-Hellman shared secret derivation of LAKE.
+Considering cryptographic recommendations by government agencies and the industry, the protocol is also compatible with post-quantum cryptography primitives for deriving a shared secret, namely via the EK_CT field which can contain a KEM ciphertext according to the selected cipher suite.
+Post-quantum KEMs that could be used in LAKE are currently under standardization in COSE <span>[<a href="#I-D.ietf-jose-pqc-kem" class="cite xref">I-D.ietf-jose-pqc-kem</a>]</span>.<a href="#section-6-3" class="pilcrow">¶</a></p>
+<p id="section-6-4">LAKE provides identity protection of the Initiator, here the device.
+In this protocol, the device U shares its identity with an authenticated V, albeit before knowing (via the Voucher received from W) whether U is authorized to interact with V.<a href="#section-6-4" class="pilcrow">¶</a></p>
 <p id="section-6-5">V may rely on W for lookup of CRED_U from ID_CRED_U, or this credential lookup function may be separate from the authorization function of W, see <a href="#V_3" class="auto internal xref">Section 4.4.3.2</a>.
-The trust model used here is that U reveals its identity to any V, before knowing if the ELA authorization flow will be successfully completed.
+The trust model used here is that U reveals its identity to any V, before knowing if the authorization flow will be successfully completed.
 In onboarding use cases, U MAY choose to use an onboarding-only identity, whereas future operational communications can use a different identity under the already established secure channel.<a href="#section-6-5" class="pilcrow">¶</a></p>
-<p id="section-6-6">In the ELA regular flow, EDHOC message_4 is mandatory if it carries the Voucher.
+<p id="section-6-6">In the regular flow, LAKE message_4 is mandatory if it carries the Voucher.
 Implementations MUST NOT omit message_4 when vouchers in message_4 are in use.<a href="#section-6-6" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -2915,20 +2916,20 @@ Implementations MUST NOT omit message_4 when vouchers in message_4 are in use.<a
 </div>
 <div id="iana-vres">
 <section id="section-7.4">
-        <h3 id="name-ela-voucher-response-parame">
-<a href="#section-7.4" class="section-number selfRef">7.4. </a><a href="#name-ela-voucher-response-parame" class="section-name selfRef">ELA Voucher Response Parameters Registry</a>
+        <h3 id="name-voucher-response-parameters">
+<a href="#section-7.4" class="section-number selfRef">7.4. </a><a href="#name-voucher-response-parameters" class="section-name selfRef">Voucher Response Parameters Registry</a>
         </h3>
 <p id="section-7.4-1">IANA has created a new registry under the registry group "Ephemeral Diffie-Hellman Over COSE (EDHOC)" as follows:<a href="#section-7.4-1" class="pilcrow">¶</a></p>
-<p id="section-7.4-2">Registry Name: ELA Voucher Response Parameters<a href="#section-7.4-2" class="pilcrow">¶</a></p>
+<p id="section-7.4-2">Registry Name: Voucher Response Parameters<a href="#section-7.4-2" class="pilcrow">¶</a></p>
 <p id="section-7.4-3">Reference: [[this document]]<a href="#section-7.4-3" class="pilcrow">¶</a></p>
 <p id="section-7.4-4">The columns of the registry are Name, Label, CBOR Type, Description, Change Controller, and Reference, where Label is an integer and the other columns are text strings.
 The initial contents of the registry are shown in <a href="#vres-table" class="auto internal xref">Table 4</a>.
 For registrations made by IETF documents, the IETF is listed as Change Controller.<a href="#section-7.4-4" class="pilcrow">¶</a></p>
-<span id="name-ela-voucher-response-paramet"></span><div id="vres-table">
+<span id="name-voucher-response-parameters-2"></span><div id="vres-table">
 <table class="center" id="table-4">
           <caption>
 <a href="#table-4" class="selfRef">Table 4</a>:
-<a href="#name-ela-voucher-response-paramet" class="selfRef">ELA Voucher Response Parameters</a>
+<a href="#name-voucher-response-parameters-2" class="selfRef">Voucher Response Parameters</a>
           </caption>
 <thead>
             <tr>
@@ -2964,7 +2965,7 @@ For registrations made by IETF documents, the IETF is listed as Change Controlle
 <table class="center" id="table-5">
           <caption>
 <a href="#table-5" class="selfRef">Table 5</a>:
-<a href="#name-registration-procedures-for" class="selfRef">Registration Procedures for ELA Voucher Response Parameters</a>
+<a href="#name-registration-procedures-for" class="selfRef">Registration Procedures for Voucher Response Parameters</a>
           </caption>
 <thead>
             <tr>
@@ -3408,21 +3409,21 @@ For registrations made by IETF documents, the IETF is listed as Change Controlle
       <h2 id="name-optimization-strategies">
 <a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-optimization-strategies" class="section-name selfRef">Optimization Strategies</a>
       </h2>
-<p id="appendix-A-1">When ELA is used for zero-touch enrollment of IoT devices, U may have little to no knowledge about Vs that are available in its vicinity.
+<p id="appendix-A-1">When the protocol is used for zero-touch enrollment of IoT devices, U may have little to no knowledge about Vs that are available in its vicinity.
 This may lead to situations where U retries several times at different Vs until it finds one that works.
 This section presents two optimization strategies and different approaches to implement it.
 These strategies were developed to address scenarios where Vs are radio gateways to which U wants to enroll, but may also be applicable to other use cases.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <div id="ela-profile">
 <section id="appendix-A.1">
-        <h3 id="name-using-edhoc-application-pro">
-<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-using-edhoc-application-pro" class="section-name selfRef">Using EDHOC Application Profiles</a>
+        <h3 id="name-using-lake-application-prof">
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-using-lake-application-prof" class="section-name selfRef">Using LAKE Application Profiles</a>
         </h3>
-<p id="appendix-A.1-1">This section provides an example of how support for ELA can be advertised using EDHOC application profiles (see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.9" class="relref">Section 3.9</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>).<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
-<p id="appendix-A.1-2">The specification at <span>[<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span> defines mechanisms to describe and distribute parameters regarding the supported capabilities of EDHOC peers.
-Specifically, <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-lake-app-profiles-07#section-5" class="relref">Section 5</a> of [<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span> describes how EDHOC peers can advertise supported profiles by using fields EAD_1 and EAD_2 in EDHOC message_1 and message_2, respectively.<a href="#appendix-A.1-2" class="pilcrow">¶</a></p>
-<p id="appendix-A.1-3">Since the ELA regular flow uses message_3 and message_4, peers can advertise support for ELA, and refrain from attempting the protocol in case one does not support it.
+<p id="appendix-A.1-1">This section provides an example of how support for this protocol can be advertised using LAKE application profiles (see <span><a href="https://rfc-editor.org/rfc/rfc9528#section-3.9" class="relref">Section 3.9</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>).<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-2">The specification at <span>[<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span> defines mechanisms to describe and distribute parameters regarding the supported capabilities of LAKE peers.
+Specifically, <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-lake-app-profiles-07#section-5" class="relref">Section 5</a> of [<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span> describes how LAKE peers can advertise supported profiles by using fields EAD_1 and EAD_2 in LAKE message_1 and message_2, respectively.<a href="#appendix-A.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-3">Since the regular flow uses message_3 and message_4, peers can advertise support for this protocol, and refrain from attempting the protocol in case one does not support it.
 In the case of the reverse flow, V can advertise a profile in message_1, while the protocol happens in message_2 and message_3.<a href="#appendix-A.1-3" class="pilcrow">¶</a></p>
-<p id="appendix-A.1-4">For example, to advertise support for ELA in the regular flow, U prepares EAD_1 containing an item where ead_label = -TBD_EAD_LABEL and ead_value encodes a profile_id_with_eads, containing the following value:<a href="#appendix-A.1-4" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-4">For example, to advertise support for this protocol in the regular flow, U prepares EAD_1 containing an item where ead_label = -TBD_EAD_LABEL and ead_value encodes a profile_id_with_eads, containing the following value:<a href="#appendix-A.1-4" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="appendix-A.1-5">
 <pre>
 &lt;&lt;
@@ -3437,7 +3438,7 @@ In the case of the reverse flow, V can advertise a profile in message_1, while t
             <p id="appendix-A.1-7.1.1">true indicates that U expects an analogous advertisement from V in EAD_2, see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-lake-app-profiles-07#section-5.1" class="relref">Section 5.1</a> of [<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span><a href="#appendix-A.1-7.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-A.1-7.2">
-            <p id="appendix-A.1-7.2.1">APP-PROF-MINIMAL-CS-2 corresponds to a well-known EDHOC application profile (Method 3; Cipher Suite 2; CCS; kid), see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-lake-app-profiles-07#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span><a href="#appendix-A.1-7.2.1" class="pilcrow">¶</a></p>
+            <p id="appendix-A.1-7.2.1">APP-PROF-MINIMAL-CS-2 corresponds to a well-known LAKE application profile (Method 3; Cipher Suite 2; CCS; kid), see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-lake-app-profiles-07#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span><a href="#appendix-A.1-7.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-A.1-7.3">
             <p id="appendix-A.1-7.3.1">TBD1 and TBD2 correspond to the EAD labels registered in this document, see <a href="#iana" class="auto internal xref">Section 7</a><a href="#appendix-A.1-7.3.1" class="pilcrow">¶</a></p>
@@ -3451,22 +3452,22 @@ In the case of the reverse flow, V can advertise a profile in message_1, while t
 &gt;&gt;
 </pre><a href="#appendix-A.1-9" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A.1-10">Where APP-PROF-EXTENSIVE corresponds to a well-known EDHOC application profile, see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-lake-app-profiles-07#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span>.<a href="#appendix-A.1-10" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-10">Where APP-PROF-EXTENSIVE corresponds to a well-known LAKE application profile, see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-lake-app-profiles-07#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span>.<a href="#appendix-A.1-10" class="pilcrow">¶</a></p>
 <p id="appendix-A.1-11">Note to RFC Editor: Please replace all occurrences of TBD_EAD_LABEL with the value assigned by IANA to the "Supported LAKE application profiles" entry in the "EDHOC External Authorization Data" registry, as requested in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-lake-app-profiles-07#section-11.5" class="relref">Section 11.5</a> of [<a href="#I-D.ietf-lake-app-profiles" class="cite xref">I-D.ietf-lake-app-profiles</a>]</span>.
 Please remove this note before publication.<a href="#appendix-A.1-11" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="strat-advertise">
 <section id="appendix-A.2">
-        <h3 id="name-v-advertises-support-for-el">
-<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-v-advertises-support-for-el" class="section-name selfRef">V advertises support for ELA</a>
+        <h3 id="name-v-advertises-support-for-au">
+<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-v-advertises-support-for-au" class="section-name selfRef">V advertises support for Authorization over LAKE</a>
         </h3>
 <p id="appendix-A.2-1">In this strategy, V shares some information (V_INFO) with a potential U, that can help it decide whether to try to enroll with that V.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
 <p id="appendix-A.2-2">The exact contents of the V_INFO structure, as well as the mechanism used to transport it, will depend on the underlying communication technology and also on application needs.
 For example, V_INFO may state that:<a href="#appendix-A.2-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-A.2-3.1">
-            <p id="appendix-A.2-3.1.1">V implements ELA -- similarly to how EAPOL <span>[<a href="#IEEE802.1X" class="cite xref">IEEE802.1X</a>]</span> frames state support for IEEE 802.1X.<a href="#appendix-A.2-3.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-A.2-3.1.1">V implements Authorization over LAKE -- similarly to how EAPOL <span>[<a href="#IEEE802.1X" class="cite xref">IEEE802.1X</a>]</span> frames state support for IEEE 802.1X.<a href="#appendix-A.2-3.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-A.2-3.2">
             <p id="appendix-A.2-3.2.1">V is part of a certain domain -- similarly to how Eduroam <span>[<a href="#RFC7593" class="cite xref">RFC7593</a>]</span> is used in the SSID field of IEEE 802.11 packets<a href="#appendix-A.2-3.2.1" class="pilcrow">¶</a></p>
@@ -3492,7 +3493,7 @@ The advantages, costs, and security impacts of each approach are also discussed.
 <p id="appendix-A.2.1-1">This approach allows carrying V_INFO in beacons sent over the network layer, as shown in <a href="#fig-adv-beacon" class="auto internal xref">Figure 8</a>.
 It requires that the network layer offers a mechanism to configure its beacon packets.
 Depending on the network type, a solicitation packet may also be needed, as is the case of non-beaconed IEEE 802.15.4 and BLE with GATT.<a href="#appendix-A.2.1-1" class="pilcrow">¶</a></p>
-<span id="name-advertising-ela-using-v_inf"></span><div id="fig-adv-beacon">
+<span id="name-advertising-authorization-o"></span><div id="fig-adv-beacon">
 <figure id="figure-8">
             <div id="appendix-A.2.1-2.1">
               <div class="alignCenter art-svg artwork" id="appendix-A.2.1-2.1.1">
@@ -3554,11 +3555,11 @@ Depending on the network type, a solicitation packet may also be needed, as is t
                     <text x="208" y="196">advertisement</text>
                     <text x="304" y="196">(contains</text>
                     <text x="376" y="196">V_INFO)</text>
-                    <text x="200" y="244">EDHOC</text>
+                    <text x="204" y="244">LAKE</text>
                     <text x="264" y="244">message_1</text>
-                    <text x="200" y="292">EDHOC</text>
+                    <text x="204" y="292">LAKE</text>
                     <text x="264" y="292">message_2</text>
-                    <text x="200" y="340">EDHOC</text>
+                    <text x="204" y="340">LAKE</text>
                     <text x="264" y="340">message_3</text>
                     <text x="164" y="372">(EAD_3</text>
                     <text x="200" y="372">=</text>
@@ -3575,12 +3576,12 @@ Depending on the network type, a solicitation packet may also be needed, as is t
 </div>
 </div>
 <figcaption><a href="#figure-8" class="selfRef">Figure 8</a>:
-<a href="#name-advertising-ela-using-v_inf" class="selfRef">Advertising ELA using V_INFO in network-layer beacons.</a>
+<a href="#name-advertising-authorization-o" class="selfRef">Advertising Authorization over LAKE using V_INFO in network-layer beacons.</a>
             </figcaption></figure>
 </div>
 <p id="appendix-A.2.1-3">This strategy can be used, for example, in IEEE 802.15.4, where an Enhanced Beacon <span>[<a href="#IEEE802.15.4" class="cite xref">IEEE802.15.4</a>]</span> can be used to transmit V_INFO.
 Specifically, a new information element for carrying V_INFO can be defined according to <span>[<a href="#RFC8137" class="cite xref">RFC8137</a>]</span>.<a href="#appendix-A.2.1-3" class="pilcrow">¶</a></p>
-<p id="appendix-A.2.1-4">This approach has the advantage of requiring minimal changes to the regular protocol as presented in <a href="#protocol-overview" class="auto internal xref">Section 4.1</a>, i.e., it does not require using the ELA reverse flow.
+<p id="appendix-A.2.1-4">This approach has the advantage of requiring minimal changes to the regular protocol as presented in <a href="#protocol-overview" class="auto internal xref">Section 4.1</a>, i.e., it does not require using the reverse flow.
 It requires, however, some profiling of the lower layer beacons.<a href="#appendix-A.2.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -3589,9 +3590,9 @@ It requires, however, some profiling of the lower layer beacons.<a href="#append
           <h4 id="name-v_info-in-ead_1">
 <a href="#appendix-A.2.2" class="section-number selfRef">A.2.2. </a><a href="#name-v_info-in-ead_1" class="section-name selfRef">V_INFO in EAD_1</a>
           </h4>
-<p id="appendix-A.2.2-1">The ELA reverse flow (see <a href="#reverse-u-responder" class="auto internal xref">Section 4.7</a>) allows implementing advertising where U first sends a trigger packet, in the format of a CoAP request that is broadcasted to the network.
-When a suitable V receives the solicitation, if it implements ELA, it should respond with an EDHOC message_1 whose EAD_1 has value V_INFO (see <a href="#strat-advertise" class="auto internal xref">Appendix A.2</a>).<a href="#appendix-A.2.2-1" class="pilcrow">¶</a></p>
-<span id="name-advertising-ela-using-v_info"></span><div id="fig-adv-ead1">
+<p id="appendix-A.2.2-1">The reverse flow (see <a href="#reverse-u-responder" class="auto internal xref">Section 4.7</a>) allows implementing advertising where U first sends a trigger packet, in the format of a CoAP request that is broadcasted to the network.
+When a suitable V receives the solicitation, if it implements this protocol, it should respond with a LAKE message_1 whose EAD_1 has value V_INFO (see <a href="#strat-advertise" class="auto internal xref">Appendix A.2</a>).<a href="#appendix-A.2.2-1" class="pilcrow">¶</a></p>
+<span id="name-advertising-authorization-ov"></span><div id="fig-adv-ead1">
 <figure id="figure-9">
             <div id="appendix-A.2.2-2.1">
               <div class="alignCenter art-svg artwork" id="appendix-A.2.2-2.1.1">
@@ -3623,7 +3624,7 @@ When a suitable V receives the solicitation, if it implements ELA, it should res
                     <text x="344" y="84">V</text>
                     <text x="116" y="148">CoAP</text>
                     <text x="228" y="148">discovery/solicitation</text>
-                    <text x="160" y="180">EDHOC</text>
+                    <text x="164" y="180">LAKE</text>
                     <text x="224" y="180">message_1</text>
                     <text x="160" y="212">(?EAD_1</text>
                     <text x="200" y="212">=</text>
@@ -3641,10 +3642,10 @@ When a suitable V receives the solicitation, if it implements ELA, it should res
 </div>
 </div>
 <figcaption><a href="#figure-9" class="selfRef">Figure 9</a>:
-<a href="#name-advertising-ela-using-v_info" class="selfRef">Advertising ELA using V_INFO in EAD_1, employing the EDHOC reverse flow with U as responder.</a>
+<a href="#name-advertising-authorization-ov" class="selfRef">Advertising Authorization over LAKE using V_INFO in EAD_1, employing the LAKE reverse flow with U as responder.</a>
             </figcaption></figure>
 </div>
-<p id="appendix-A.2.2-3">Note that V will only reply if it supports ELA.
+<p id="appendix-A.2.2-3">Note that V will only reply if it supports this protocol.
 V_INFO can be structured to contain only an optional domain identifier:<a href="#appendix-A.2.2-3" class="pilcrow">¶</a></p>
 <div class="lang-cddl sourcecode" id="appendix-A.2.2-4">
 <pre>
@@ -3653,7 +3654,7 @@ V_INFO = (
 )
 </pre><a href="#appendix-A.2.2-4" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A.2.2-5">This approach enables a simple filtering mechanism, where only Vs that support ELA will reply.
+<p id="appendix-A.2.2-5">This approach enables a simple filtering mechanism, where only Vs that support this protocol will reply.
 In addition, it may not require layer-two profiling (in case the network allows transporting data before authorization).<a href="#appendix-A.2.2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -3663,11 +3664,11 @@ In addition, it may not require layer-two profiling (in case the network allows 
 <a href="#appendix-A.2.3" class="section-number selfRef">A.2.3. </a><a href="#name-v_info-in-a-coap-message-ov" class="section-name selfRef">V_INFO in a CoAP Message over Multicast</a>
           </h4>
 <p id="appendix-A.2.3-1">In this approach, V periodically sends a CoAP request message over multicast conveying V_INFO as its payload, see <a href="#fig-adv-coap-mult" class="auto internal xref">Figure 10</a>.
-Upon receiving one or more CoAP messages and processing V_INFO, U can decide whether or not to initiate the ELA protocol with a given V.
-Next, U can act as Initiator and start an EDHOC session with V by transporting EDHOC messages over CoAP (see <span><a href="https://rfc-editor.org/rfc/rfc9528#appendix-A.2" class="relref">Appendix A.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>).
-When doing so, the application can either keep U acting as a server and thus employ the EDHOC reverse message flow, or implement a CoAP client and thus employ the EDHOC forward message flow.
+Upon receiving one or more CoAP messages and processing V_INFO, U can decide whether or not to initiate the protocol with a given V.
+Next, U can act as Initiator and start a LAKE session with V by transporting LAKE messages over CoAP (see <span><a href="https://rfc-editor.org/rfc/rfc9528#appendix-A.2" class="relref">Appendix A.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>).
+When doing so, the application can either keep U acting as a server and thus employ the LAKE reverse message flow, or implement a CoAP client and thus employ the LAKE forward message flow.
 The latter builds on the assumption that V also implements a CoAP server.<a href="#appendix-A.2.3-1" class="pilcrow">¶</a></p>
-<span id="name-advertising-ela-using-the-n"></span><div id="fig-adv-coap-mult">
+<span id="name-advertising-authorization-ove"></span><div id="fig-adv-coap-mult">
 <figure id="figure-10">
             <div id="appendix-A.2.3-2.1">
               <div class="alignCenter art-svg artwork" id="appendix-A.2.3-2.1.1">
@@ -3701,17 +3702,17 @@ The latter builds on the assumption that V also implements a CoAP server.<a href
                     <text x="472" y="52">Cli/Ser</text>
                     <text x="80" y="84">U</text>
                     <text x="432" y="84">V</text>
-                    <text x="180" y="132">POST</text>
-                    <text x="276" y="132">/ela-advertisement</text>
+                    <text x="172" y="132">POST</text>
+                    <text x="276" y="132">/authz-advertisement</text>
                     <text x="140" y="164">CoAP</text>
                     <text x="200" y="164">multicast</text>
                     <text x="280" y="164">(contains</text>
                     <text x="352" y="164">V_INFO)</text>
-                    <text x="208" y="196">EDHOC</text>
+                    <text x="212" y="196">LAKE</text>
                     <text x="272" y="196">message_1</text>
-                    <text x="208" y="244">EDHOC</text>
+                    <text x="212" y="244">LAKE</text>
                     <text x="272" y="244">message_2</text>
-                    <text x="208" y="292">EDHOC</text>
+                    <text x="212" y="292">LAKE</text>
                     <text x="272" y="292">message_3</text>
                     <text x="172" y="324">(EAD_3</text>
                     <text x="208" y="324">=</text>
@@ -3728,7 +3729,7 @@ The latter builds on the assumption that V also implements a CoAP server.<a href
 </div>
 </div>
 <figcaption><a href="#figure-10" class="selfRef">Figure 10</a>:
-<a href="#name-advertising-ela-using-the-n" class="selfRef">Advertising ELA using the network layer.</a>
+<a href="#name-advertising-authorization-ove" class="selfRef">Advertising Authorization over LAKE using the network layer.</a>
             </figcaption></figure>
 </div>
 <p id="appendix-A.2.3-3">The V_INFO structure is sent as part of the CoAP payload.
@@ -3759,7 +3760,7 @@ V_INFO = (
         <h3 id="name-minimal">
 <a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-minimal" class="section-name selfRef">Minimal</a>
         </h3>
-<p id="appendix-B.1-1">This is a simple example that demonstrates a successful execution of ELA.<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-1">This is a simple example that demonstrates a successful execution of the protocol.<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
 <p id="appendix-B.1-2">Premises:<a href="#appendix-B.1-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-B.1-3.1">
@@ -3790,7 +3791,7 @@ In this case, the policy only specifies a restriction in terms of U, effectively
 <a href="#appendix-B.2" class="section-number selfRef">B.2. </a><a href="#name-wrong-gateway" class="section-name selfRef">Wrong gateway</a>
         </h3>
 <p id="appendix-B.2-1">In this example, a device u1 tries to enroll a domain via gateway v1, but W denies the request because the pairing (u1, v1) is not configured in its access policies.<a href="#appendix-B.2-1" class="pilcrow">¶</a></p>
-<p id="appendix-B.2-2">This example also illustrates how the REJECT_INFO field of the EDHOC error Access Denied could be used, in this case to suggest that the device should select another gateway for the join procedure.<a href="#appendix-B.2-2" class="pilcrow">¶</a></p>
+<p id="appendix-B.2-2">This example also illustrates how the REJECT_INFO field of the LAKE error Access Denied could be used, in this case to suggest that the device should select another gateway for the join procedure.<a href="#appendix-B.2-2" class="pilcrow">¶</a></p>
 <p id="appendix-B.2-3">Premises:<a href="#appendix-B.2-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-B.2-4.1">
@@ -3829,7 +3830,7 @@ In this case, the policy only specifies a restriction in terms of U, effectively
             <p id="appendix-B.2-6.2.1">W determines that MAC address A2-A1-88-EE-97-75 is not in the access policy mapping, and replies with an error. The error_content has REJECT_TYPE = 1, and the plaintext OPAQUE_INFO (used to compute the encrypted REJECT_INFO) specifies a list of suggested gateways = [h'3963C9D05C62']. The single element in the list is the 6-byte MAC address of v3, serialized as a bstr.<a href="#appendix-B.2-6.2.1" class="pilcrow">¶</a></p>
 </li>
           <li id="appendix-B.2-6.3">
-            <p id="appendix-B.2-6.3.1">gateway v1 assembles an EDHOC error "Access Denied" with error_content, and sends it to u1<a href="#appendix-B.2-6.3.1" class="pilcrow">¶</a></p>
+            <p id="appendix-B.2-6.3.1">gateway v1 assembles a LAKE error "Access Denied" with error_content, and sends it to u1<a href="#appendix-B.2-6.3.1" class="pilcrow">¶</a></p>
 </li>
           <li id="appendix-B.2-6.4">
             <p id="appendix-B.2-6.4.1">device u1 processes the error, decrypts REJECT_INFO, and retries the protocol via gateway v3<a href="#appendix-B.2-6.4.1" class="pilcrow">¶</a></p>
