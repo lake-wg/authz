@@ -154,7 +154,7 @@ Authorization over LAKE is applicable to zero-touch onboarding of new devices to
 
 
 For constrained IoT deployments {{I-D.ietf-iotops-7228bis}} the overhead and processing contributed by security protocols may be significant, which motivates the specification of lightweight protocols that are optimizing, in particular, message overhead (see {{I-D.ietf-lake-reqs}}).
-This document describes Authorization over Lightweight Authenticated Key Exchange (Authorization over LAKE), a procedure for augmenting the Lightweight Authenticated Key Exchange (LAKE) protocol {{RFC9528}} with third party-assisted authorization.
+This document describes Authorization over Lightweight Authenticated Key Exchange (LAKE), a procedure for augmenting the LAKE protocol {{RFC9528}} with third party-assisted authorization.
 
 Authorization over LAKE involves a device, a domain authenticator, and an enrollment server.
 The device and domain authenticator perform mutual authentication and authorization, assisted by the enrollment server that provides relevant authorization information to the device (a "voucher") and to the authenticator. The high-level model is similar to BRSKI {{RFC8995}}.
@@ -164,7 +164,7 @@ In this document, the target interaction for which authorization is needed is "e
 The enrollment server may represent the manufacturer of the device, or some other party with information about the device from which a trust anchor has been pre-provisioned into the device.
 The (domain) authenticator may represent the service provider or some other party controlling access to the network in which the device is enrolling.
 
-The procedure assumes that authentication between device and authenticator is performed with LAKE {{RFC9528}} and defines the integration of a lightweight authorization procedure using the External Authorization Data (EAD) fields defined in LAKE.
+Authorization over LAKE assumes that authentication between device and authenticator is performed with LAKE {{RFC9528}} and integrates the authorization procedure using the External Authorization Data (EAD) fields defined in LAKE.
 
 Authorization over LAKE enables a low message count by performing authorization in parallel with authentication during an enrollment process, instead of in sequence, which is common for network access.
 It further reuses protocol elements from LAKE, leading to reduced message sizes on constrained links.
@@ -178,7 +178,9 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 Readers are expected to have an understanding of Concise Binary Object Representation (CBOR) {{RFC8949}}, Concise Data Definition Language (CDDL) {{RFC8610}}, and LAKE {{RFC9528}}.
 {{Appendix C.1 of RFC9528}} contains some basic info about CBOR.
 
-This document uses the acronym LAKE, expanded to Lightweight Authenticated Key Exchange, to denote the protocol specified as EDHOC in {{RFC9528}}. LAKE is also used in place of EDHOC in descriptive terms such as LAKE message_1 or LAKE EAD item. Identifiers defined literally in {{RFC9528}} or in IANA registries (e.g., EDHOC_Exporter, the EDHOC registries, media types, and URIs) are unchanged.
+This document uses the acronym LAKE, expanded to Lightweight Authenticated Key Exchange, to denote the protocol specified as EDHOC in {{RFC9528}}.
+LAKE is also used in place of EDHOC in descriptive terms such as LAKE message_1 or LAKE EAD item.
+Identifiers defined literally in {{RFC9528}} or in IANA registries (e.g., EDHOC_Expand, the EDHOC registries, media types, and URIs) are unchanged.
 
 # Protocol Outline {#outline}
 
@@ -414,7 +416,7 @@ info = (
 ~~~~~~~~~~
 
 Finally, since the authorization flow happens in LAKE message_3 and message_4, the protocol is also compatible with LAKE application profiles, as defined in {{I-D.ietf-lake-app-profiles}} where advertisement of supported profiles happens in message_1 and message_2.
-This can be used, for example, to enable U or V to learn about each other's capability for executing this protocol, see {{ela-profile}}.
+This can be used, for example, to enable U or V to learn about each other's capability for executing this protocol, see {{app-profile}}.
 Specifically, support for this protocol can be advertised by indicating support for EAD items defined in this document.
 
 ## Device <-> Enrollment Server (U <-> W) {#U-W}
@@ -688,7 +690,7 @@ This section specifies the new LAKE error "Access denied", see {{fig-error-codes
 |     TBD3 | error_content  | Access denied                          |
 +----------+----------------+----------------------------------------+
 ~~~~~~~~~~~
-{: #fig-error-codes title="LAKE error code and error information for ‘Access denied’."}
+{: #fig-error-codes title="LAKE error code and error information for 'Access denied'."}
 
 Error code TBD3 is used to indicate to the receiver that access control has been applied and the sender has aborted the LAKE session.
 The ERR_INFO field is of type error_content, which is a CBOR array consisting of an integer and an optional byte string.
@@ -714,7 +716,7 @@ Where:
 |           1 | bstr          | REJECT_INFO from trusted third party |
 +-------------+---------------+--------------------------------------+
 ~~~~~~~~~~~
-{: #fig-reject title="REJECT_TYPE and REJECT_INFO for ‘Access denied’."}
+{: #fig-reject title="REJECT_TYPE and REJECT_INFO for 'Access denied'."}
 
 ### Error handling in W, V, and U
 
@@ -989,7 +991,7 @@ Considering cryptographic recommendations by government agencies and the industr
 Post-quantum KEMs that could be used in LAKE are currently under standardization in COSE {{I-D.ietf-jose-pqc-kem}}.
 
 LAKE provides identity protection of the Initiator, here the device.
-In this protocol, the device U shares its identity with an authenticated V, albeit before knowing (via the Voucher received from W) whether U is authorized to interact with V.
+In Authorization over LAKE, the device U shares its identity with an authenticated V, albeit before knowing (via the Voucher received from W) whether U is authorized to interact with V.
 
 V may rely on W for lookup of CRED_U from ID_CRED_U, or this credential lookup function may be separate from the authorization function of W, see {{V_3}}.
 The trust model used here is that U reveals its identity to any V, before knowing if the authorization flow will be successfully completed.
@@ -1149,7 +1151,7 @@ This may lead to situations where U retries several times at different Vs until 
 This section presents two optimization strategies and different approaches to implement it.
 These strategies were developed to address scenarios where Vs are radio gateways to which U wants to enroll, but may also be applicable to other use cases.
 
-## Using LAKE Application Profiles {#ela-profile}
+## Using LAKE Application Profiles {#app-profile}
 
 This section provides an example of how support for this protocol can be advertised using LAKE application profiles (see {{Section 3.9 of RFC9528}}).
 
@@ -1276,7 +1278,7 @@ When a suitable V receives the solicitation, if it implements this protocol, it 
 
      ( ... reverse flow continues normally ... )
 ~~~~~~~~~~~
-{: #fig-adv-ead1 title="Advertising Authorization over LAKE using V_INFO in EAD_1, employing the LAKE reverse flow with U as responder." artwork-align="center"}
+{: #fig-adv-ead1 title="Advertising Authorization over LAKE using V_INFO in EAD_1, employing the reverse flow with U as Responder." artwork-align="center"}
 
 Note that V will only reply if it supports this protocol.
 V_INFO can be structured to contain only an optional domain identifier:
